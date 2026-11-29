@@ -1,4 +1,4 @@
-Kyklop is a native app to control <a href="https://valetudo.cloud">Valetudo</a> robot vacuums. The app talks to your robot directly and only within your home network – no account, no cloud, no tracking.
+Kyklop is a native app with a clean, modern interface to control <a href="https://valetudo.cloud">Valetudo</a> robot vacuums. The app talks to your robot directly and only within your home network – no account, no cloud, no tracking.
 
 <b>Features</b>
 <ul>

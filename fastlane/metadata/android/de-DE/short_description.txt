@@ -1,1 +1,1 @@
-Steuerung von Valetudo-Saugrobotern – nativ, lokal, ohne Cloud und ohne Konto
+Moderne, native App für Valetudo-Saugroboter – lokal, ohne Cloud und Konto
