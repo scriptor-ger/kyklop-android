@@ -9,6 +9,7 @@ Kyklop ist eine native App zur Steuerung von <a href="https://valetudo.cloud">Va
 <li>Optionen: Roboteroptionen, Sonderfunktionen, Favoriten, Verschleißteile und Mitteilungen</li>
 <li>Valetudo-Updates direkt aus der App</li>
 <li>Mehrere Roboter, automatische Suche im Heimnetz</li>
+<li>Design: klare, moderne Oberfläche nach Googles Material-Design-3-Richtlinien</li>
 <li>Deutsch und Englisch, hell und dunkel</li>
 </ul>
 
