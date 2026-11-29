@@ -1,0 +1,2 @@
+- Kyklop is now open source: the source code is on GitHub (scriptor-ger/kyklop-android).
+- The legal notice now opens on moritzclauss.de.
