@@ -1,6 +1,6 @@
 # Kyklop for Android
 
-Android version of Kyklop, a native app for controlling robot vacuums running [Valetudo](https://valetudo.cloud).
+Android version of Kyklop, a native app with a clean, modern interface for controlling robot vacuums running [Valetudo](https://valetudo.cloud).
 The app works exclusively on your local home network – no account, no cloud, no tracking.
 
 - **Cleaning:** status, cleaning options, room, zone, and target selection on the map

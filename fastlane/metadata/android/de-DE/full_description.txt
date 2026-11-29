@@ -1,4 +1,4 @@
-Kyklop ist eine native App zur Steuerung von <a href="https://valetudo.cloud">Valetudo</a>-Saugrobotern. Die App spricht ausschließlich im Heimnetz direkt mit dem Roboter – ohne Konto, ohne Cloud, ohne Tracking.
+Kyklop ist eine native App mit klarer, moderner Oberfläche zur Steuerung von <a href="https://valetudo.cloud">Valetudo</a>-Saugrobotern. Die App spricht ausschließlich im Heimnetz direkt mit dem Roboter – ohne Konto, ohne Cloud, ohne Tracking.
 
 <b>Funktionen</b>
 <ul>
