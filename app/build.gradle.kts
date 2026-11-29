@@ -1,4 +1,4 @@
-// Build configuration of the app module: SDK levels, version, legal notice and dependencies.
+// Build configuration of the app module: SDK levels, version, signing, legal notice and dependencies.
 
 import java.util.Properties
 
@@ -43,8 +43,21 @@ android {
         }
     }
 
+    // Signing only happens in GitHub Actions (.github/workflows/release-apk.yml), where the keystore comes
+    // from an encrypted secret. Locally, Android Studio signs; the keystore is never part of the repository.
+    val keystorePath = System.getenv("KYKLOP_KEYSTORE_FILE")
+    if (keystorePath != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystorePath)
+            storePassword = System.getenv("KYKLOP_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("KYKLOP_KEY_ALIAS")
+            keyPassword = System.getenv("KYKLOP_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
