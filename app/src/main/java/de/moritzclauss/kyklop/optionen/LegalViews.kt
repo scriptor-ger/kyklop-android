@@ -41,14 +41,14 @@ import kotlinx.serialization.Serializable
  * value hides the row.
  */
 private object LegalInfo {
-    val name = BuildConfig.LEGAL_NAME ?: "[Vor- und Nachname]"
+    val name = BuildConfig.LEGAL_NAME ?: "[First and Last Name]"
     val addressLines = listOf(
-        BuildConfig.LEGAL_ADDRESS_LINE_1 ?: "[Straße Hausnummer]",
-        BuildConfig.LEGAL_ADDRESS_LINE_2 ?: "[PLZ Ort]",
-        BuildConfig.LEGAL_ADDRESS_LINE_3 ?: "[Land]",
+        BuildConfig.LEGAL_ADDRESS_LINE_1 ?: "[Street and Number]",
+        BuildConfig.LEGAL_ADDRESS_LINE_2 ?: "[Postal Code and City]",
+        BuildConfig.LEGAL_ADDRESS_LINE_3 ?: "[Country]",
         BuildConfig.LEGAL_ADDRESS_LINE_4 ?: "",
     ).filter { it.isNotEmpty() }
-    val email = BuildConfig.LEGAL_EMAIL ?: "[E-Mail-Adresse]"
+    val email = BuildConfig.LEGAL_EMAIL ?: "[Email Address]"
     /** Optional; the row is omitted when empty. */
     val phone = BuildConfig.LEGAL_PHONE ?: ""
     /** Google privacy policy in the language the app is currently running in. */

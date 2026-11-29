@@ -2,7 +2,7 @@
 
 ## Status
 
-Synced up to iOS version 0.89 (build 86), the initial public state of kyklop-ios – applies to all rows with status "done" below.
+Synced up to iOS commit: `22f343f` (version 0.89, build 86) – applies to all rows with status "done" below.
 All iOS files are ported.
 
 ## Progress of the Initial Port
