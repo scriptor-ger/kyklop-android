@@ -2,7 +2,14 @@
 
 Android version of Kyklop, a native app for controlling robot vacuums running [Valetudo](https://valetudo.cloud).
 The app works exclusively on your local home network – no account, no cloud, no tracking.
-It follows the iOS app `kyklop-ios`; the sync status is in `IOS_SYNC.md`.
+
+- **Cleaning:** status, cleaning options, room, zone, and target selection on the map
+- **Routines:** Valetudo timers, startable immediately or on a schedule
+- **Options:** robot options, quirks, map editor, consumables, and updates
+- **Design:** clean, modern interface following Google's Material Design 3 guidelines
+
+Kyklop is also available for iPhone: [kyklop-ios](https://github.com/scriptor-ger/kyklop-ios).
+The iOS app is the reference for this version; the sync status is in `IOS_SYNC.md`.
 
 ## Building
 
