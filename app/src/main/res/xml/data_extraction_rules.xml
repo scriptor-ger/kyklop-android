@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Passwords are encrypted with a key in the Android Keystore that is not transferred to backups
+    or new devices. They are therefore excluded; robot settings are kept.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="datastore/credentials.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="datastore/credentials.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>

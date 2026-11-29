@@ -1,0 +1,19 @@
+Kyklop ist eine native App zur Steuerung von <a href="https://valetudo.cloud">Valetudo</a>-Saugrobotern. Die App spricht ausschließlich im Heimnetz direkt mit dem Roboter – ohne Konto, ohne Cloud, ohne Tracking.
+
+<b>Funktionen</b>
+<ul>
+<li>Reinigung: Status auf einen Blick, Modus, Saugstärke und Wassermenge, Start, Pause, Stopp und zurück zur Station</li>
+<li>Bereich: Räume, Zone oder Ziel direkt auf der Karte auswählen</li>
+<li>Karteneditor: Räume umbenennen, teilen, zusammenführen und dauerhaft ausblenden; virtuelle Wände, Sperr- und Wischverbotsbereiche</li>
+<li>Routinen: Valetudo-Timer sofort starten oder nach Zeitplan</li>
+<li>Optionen: Roboteroptionen, Sonderfunktionen, Favoriten, Verschleißteile und Mitteilungen</li>
+<li>Valetudo-Updates direkt aus der App</li>
+<li>Mehrere Roboter, automatische Suche im Heimnetz</li>
+<li>Deutsch und Englisch, hell und dunkel</li>
+</ul>
+
+<b>Noch nicht enthalten</b>: manuelle Steuerung des Roboters. Nicht vorgesehen ist eine Live-Übertragung des Kamerabildes.
+
+<b>Voraussetzung</b>: ein Saugroboter mit Valetudo im selben Netzwerk. Kyklop ersetzt nicht die Valetudo-Weboberfläche; WLAN, MQTT und Integrationen richtest du weiterhin dort ein.
+
+Kyklop ist ein unabhängiges Projekt und steht in keiner Verbindung zum Valetudo-Projekt.

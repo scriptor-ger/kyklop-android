@@ -1,0 +1,13 @@
+# Template for the provider details in the legal notice, for builds with a different application ID (e.g. forks).
+# Copy to legal.properties and enter your own values; legal.properties is ignored by Git.
+# Builds with the application ID de.moritzclauss.kyklop show the legal notice on moritzclauss.de instead.
+# A missing value shows a placeholder; an empty value hides the line.
+KYKLOP_LEGAL_NAME=Erika Mustermann
+KYKLOP_LEGAL_ADDRESS_LINE_1=Musterstraße 1
+KYKLOP_LEGAL_ADDRESS_LINE_2=12345 Musterstadt
+KYKLOP_LEGAL_ADDRESS_LINE_3=Deutschland
+# Optional, e.g. for a c/o address.
+KYKLOP_LEGAL_ADDRESS_LINE_4=
+KYKLOP_LEGAL_EMAIL=kontakt@example.com
+# Optional; leave empty to hide the line.
+KYKLOP_LEGAL_PHONE=

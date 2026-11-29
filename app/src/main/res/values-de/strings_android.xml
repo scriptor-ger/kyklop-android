@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts that only exist in the Android app or must be worded differently there. -->
+<resources>
+    <string name="common_back_android">Zurück</string>
+    <string name="onboarding_feature_simple_text_android">Nutze deinen Valetudo-Roboter mit dieser nativen Android-App.</string>
+    <string name="onboarding_network_choice_text_android">Android fragt dich gleich nach deiner Erlaubnis. Du kannst sie jederzeit in den App-Einstellungen ändern.</string>
+    <string name="onboarding_network_denied_text_android">Ohne Zugriff auf das lokale Netzwerk kann Kyklop deinen Roboter nicht erreichen. Erlaube Kyklop in den App-Einstellungen unter „Berechtigungen“ den Zugriff auf das lokale Netzwerk.</string>
+    <string name="setup_discovery_denied_message_android">Ohne Zugriff auf das lokale Netzwerk kann Kyklop deinen Roboter weder finden noch erreichen. Erlaube Kyklop in den App-Einstellungen unter „Berechtigungen“ den Zugriff auf das lokale Netzwerk.</string>
+    <string name="setup_discovery_openSettings_android">App-Einstellungen öffnen</string>
+    <string name="setup_password_show_android">Passwort anzeigen</string>
+    <!-- Conjunction for "or" lists before Android 13 (from then on ICU formats them). -->
+    <string name="list_or_android">oder</string>
+    <!-- Android stores the password encrypted via the Keystore instead of the keychain; discovery uses mDNS (iOS: Bonjour). -->
+    <string name="legal_privacy_robot_text_android">Die App kommuniziert in deinem lokalen Netzwerk direkt mit Valetudo auf deinem Roboter und sucht dort per mDNS nach Robotern. Adresse und Benutzername werden in der App gespeichert, das Passwort verschlüsselt mit dem Android-Keystore deines Geräts. Diese Daten dienen nur der Anmeldung an deinem Roboter.</string>
+    <!-- Licenses: Android additionally includes Material Symbols and the Jetpack, Kotlin and OkHttp libraries. -->
+    <string name="legal_licenses_materialSymbols_usage_android">Symbole in der App</string>
+    <string name="legal_licenses_libraries_android">Open-Source-Bibliotheken</string>
+    <string name="legal_licenses_libraries_usage_android">Jetpack (AndroidX), Kotlin, kotlinx.coroutines, kotlinx.serialization und OkHttp; alle unter der Apache License 2.0</string>
+    <!-- Backup: Android backs up via the Google account; the password is excluded (iOS: iCloud, password bound to the device). -->
+    <string name="legal_privacy_backup_title_android">Backup über Google</string>
+    <string name="legal_privacy_backup_text_android">Du kannst diese App mit dem Backup deines Geräts in deinem Google-Konto sichern. Darin sind dann Adresse, Benutzername und deine Einstellungen enthalten; ob Apps gesichert werden, legst du in den Backup-Einstellungen deines Geräts fest. Das Passwort ist nie Teil des Backups und wird auch beim Umzug auf ein neues Gerät nicht übertragen; dort gibst du es erneut ein. Für das Backup gilt die Datenschutzerklärung von Google.</string>
+    <string name="legal_privacy_backup_link_android">Datenschutzerklärung von Google</string>
+</resources>

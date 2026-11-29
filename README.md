@@ -1,0 +1,33 @@
+# Kyklop for Android
+
+Android version of Kyklop, a native app for controlling robot vacuums running [Valetudo](https://valetudo.cloud).
+The app works exclusively on your local home network – no account, no cloud, no tracking.
+It follows the iOS app `kyklop-ios`; the sync status is in `IOS_SYNC.md`.
+
+## Building
+
+Requirements: JDK 21, Android SDK (platform 37.1). Simply open the project in Android Studio, or:
+
+```bash
+./gradlew assembleDebug
+```
+
+The APK is then located in `app/build/outputs/apk/debug/`.
+
+The legal notice of the official app (application ID `de.moritzclauss.kyklop`) is hosted at
+[moritzclauss.de/impressum](https://moritzclauss.de/impressum). If you distribute the app under your own
+application ID, it shows a legal notice inside the app instead: copy `legal.properties.example` to
+`legal.properties` and enter your own details (the file is ignored by Git).
+
+## License
+
+Copyright 2026 Moritz Clauß
+
+The source code is licensed under the [Apache License 2.0](LICENSE).
+
+The name "Kyklop" is not covered by this license (see section 6 of the license). The symbol in the app icon
+comes from [Energy Icons](https://github.com/Sam-r-passmore/energy-icons) and is licensed under the
+MIT License. The texts of the quirks come from [Valetudo](https://github.com/Hypfer/Valetudo)
+(Apache License 2.0). Details and further third-party components in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+Kyklop is an independent project and is not affiliated with the Valetudo project.

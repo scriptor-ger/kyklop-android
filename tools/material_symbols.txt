@@ -1,0 +1,135 @@
+# Material Symbols (Outlined) as vector drawables. One line per symbol, optionally with " fill"
+# to add the filled variant or " fill-only" for the filled variant only. Reload with: python3 tools/fetch_symbols.py
+# The matching SF Symbol of the iOS app follows as a comment.
+auto_awesome fill        # sparkles
+calendar_month fill      # calendar
+settings fill            # gearshape.fill
+vacuum_2 fill            # robotic.vacuum(.fill)
+smartphone               # iphone (welcome page: "Simple and free")
+keyboard                 # keyboard
+lan                      # network
+signal_disconnected      # network.slash
+wifi_off                 # wifi.slash
+warning fill             # exclamationmark.triangle(.fill)
+search                   # magnifyingglass
+check_circle fill-only        # checkmark.circle.fill
+shield_lock fill-only         # lock.shield.fill
+star fill                     # star.fill
+back_hand fill-only           # hand.raised.fill
+notifications fill       # bell / bell.fill
+notifications_unread     # bell.badge
+notifications_off        # bell.slash
+play_arrow fill-only          # play.fill
+pause fill-only               # pause.fill
+stop fill-only                # stop.fill
+home fill-only                # house.fill
+tune                     # dial.medium
+mode_fan fill-only            # fan.fill
+water_drop fill-only          # drop.fill
+grid_view fill-only           # square.split.bottomrightquarter.fill
+battery_full             # battery.100percent
+battery_6_bar            # battery.75percent
+battery_4_bar            # battery.50percent
+battery_2_bar            # battery.25percent
+battery_0_bar            # battery.0percent
+battery_charging_full    # battery.100percent.bolt
+heat                     # heat.waves
+delete_sweep             # arrow.up.trash(.fill)
+pause_circle fill-only        # pause.circle.fill
+circle fill-only              # circle.fill
+build                    # wrench.and.screwdriver
+info fill                     # info.circle.fill
+description fill              # doc.text.fill (legal notice), doc.text (changelog)
+verified fill-only            # checkmark.seal.fill (licenses)
+help                     # questionmark.circle
+error fill-only               # exclamationmark.circle.fill
+sensors                  # sensor.fill
+air                      # aqi.medium
+cleaning_services fill-only   # bubbles.and.sparkles.fill
+refresh                  # arrow.clockwise
+close                    # xmark
+delete                   # trash
+add                      # plus
+check                    # checkmark
+chevron_right            # chevron.right (disclosure indicator)
+arrow_back               # back (system pattern on Android)
+arrow_drop_down          # chevron.up.chevron.down (menu picker)
+visibility               # show password, eye (show room)
+visibility_off           # hide password, eye.slash (room hidden)
+# Room symbols (SegmentSymbol)
+weekend fill-only               # sofa.fill
+cooking fill-only               # cooktop.fill
+restaurant                      # fork.knife
+bed fill-only                   # bed.double.fill
+child_care fill-only            # figure.child.circle.fill
+bathtub fill-only               # bathtub.fill
+shower fill-only                # shower.fill
+wc                              # toilet.fill
+local_laundry_service fill-only # washer.fill
+desk fill-only                  # lamp.desk.fill
+sports_esports fill-only        # gamecontroller.fill
+account_circle fill-only        # person.circle.fill
+tv fill-only                    # tv.fill
+menu_book fill-only             # books.vertical.fill
+fitness_center                  # dumbbell.fill
+checkroom                       # tshirt.fill
+stairs fill-only                # stairs
+directions_car fill-only        # car.fill
+garage fill-only                # door.garage.closed
+pets                            # pawprint.fill
+eco fill-only                   # leaf.fill
+inventory_2 fill-only           # archivebox.fill
+shelves fill-only               # cabinet.fill
+handyman fill-only              # wrench.and.screwdriver.fill
+# Map and map editor
+bolt fill-only                  # bolt.fill
+photo_camera fill-only          # camera.fill
+priority_high                   # exclamationmark
+no_photography                  # camera (no photo)
+fit_screen                      # arrow.down.right.and.arrow.up.left
+edit                            # pencil
+category                        # square.grid.2x2
+layers                          # square.3.layers.3d
+vertical_split                  # square.split.2x1
+join                            # rectangle.2.swap
+auto_fix_high                   # wand.and.sparkles
+horizontal_rule                 # line.diagonal
+block                           # nosign
+format_color_reset              # drop.degreesign.slash
+door_open                       # door.left.hand.open
+curtains                        # curtains.open
+north_east                      # arrow.up.right
+map fill                        # map, map.fill
+# Routines
+event_repeat                    # repeat
+event_busy                      # repeat.badge.xmark
+# Cleaning: passes
+counter_1                       # repeat, repeat.badge.xmark (number of passes)
+counter_2                       # repeat, repeat.badge.xmark (number of passes)
+counter_3                       # repeat, repeat.badge.xmark (number of passes)
+counter_4                       # repeat, repeat.badge.xmark (number of passes)
+counter_5                       # repeat, repeat.badge.xmark (number of passes)
+counter_6                       # repeat, repeat.badge.xmark (number of passes)
+counter_7                       # repeat, repeat.badge.xmark (number of passes)
+counter_8                       # repeat, repeat.badge.xmark (number of passes)
+counter_9                       # repeat, repeat.badge.xmark (number of passes)
+remove                          # stepper minus
+# Options
+route                           # point.bottomleft.forward.to.arrow.triangle.scurvepath
+more_horiz fill-only            # ellipsis.circle.fill
+toggle_on                       # switch.2
+download                        # arrow.down, arrow.down.circle.fill
+open_in_new                     # arrow.up.right.square
+location_on fill-only           # location.fill
+flashlight_on                   # bolt (camera light)
+grid_on                         # square.grid.3x3
+alt_route                       # arrow.triangle.turn.up.right.diamond
+lock                            # lock
+thermostat                      # drop.degreesign
+table_restaurant                # table.furniture
+autorenew                       # robotic.vacuum.and.arrowtriangle.up
+footprint                       # shoe
+volume_up                       # speaker.wave.2
+speaker                         # speaker.trianglebadge.exclamationmark
+graphic_eq                      # waveform.mid
+lightbulb                       # lightbulb

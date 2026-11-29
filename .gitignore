@@ -1,0 +1,26 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+*.jks
+*.keystore
+keystore.properties
+# Output of "Generate Signed App Bundle or APK"; releases are published in scriptor-ger/kyklop_apk.
+/app/release/
+
+# For tools/generate_colors.mjs
+tools/node_modules/
+tools/package*.json
+
+
+# Provider details for the legal notice in builds with a different application ID (template: legal.properties.example)
+/legal.properties
+
+# Rules for AI coding assistants are kept outside the repository
+AGENTS.md

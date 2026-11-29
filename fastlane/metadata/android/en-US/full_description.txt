@@ -1,0 +1,19 @@
+Kyklop is a native app to control <a href="https://valetudo.cloud">Valetudo</a> robot vacuums. The app talks to your robot directly and only within your home network – no account, no cloud, no tracking.
+
+<b>Features</b>
+<ul>
+<li>Cleaning: status at a glance, mode, fan speed and water amount, start, pause, stop and return to the dock</li>
+<li>Area: pick rooms, a zone or a target right on the map</li>
+<li>Map editor: rename, split, merge and permanently hide rooms; virtual walls, no-go and no-mop areas</li>
+<li>Routines: run Valetudo timers right away or on a schedule</li>
+<li>Options: robot settings, quirks, favorites, consumables and notifications</li>
+<li>Valetudo updates right from the app</li>
+<li>Multiple robots, automatic discovery in your home network</li>
+<li>English and German, light and dark</li>
+</ul>
+
+<b>Not included yet</b>: manual control of the robot. A live camera feed is not planned.
+
+<b>Requirement</b>: a robot vacuum running Valetudo on the same network. Kyklop doesn't replace Valetudo's web interface; Wi-Fi, MQTT and integrations are still set up there.
+
+Kyklop is an independent project and is not affiliated with the Valetudo project.

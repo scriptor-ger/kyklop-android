@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Valetudo runs on the home network under arbitrary IP addresses and usually without HTTPS. Android
+    blocks unencrypted HTTP by default; since the addresses are not known in advance, it cannot be
+    restricted to individual domains (iOS: NSAllowsLocalNetworking).
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config
+        cleartextTrafficPermitted="true"
+        tools:ignore="InsecureBaseConfiguration" />
+</network-security-config>
