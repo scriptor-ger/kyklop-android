@@ -78,6 +78,8 @@ android {
 }
 
 kotlin {
+    // Requires an installed JDK 21 (Android Studio ships one); no toolchain download, as F-Droid builds
+    // must not fetch tools during the build.
     jvmToolchain(21)
 }
 
