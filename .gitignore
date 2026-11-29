@@ -11,7 +11,7 @@ build/
 *.jks
 *.keystore
 keystore.properties
-# Output of "Generate Signed App Bundle or APK"; releases are published in scriptor-ger/kyklop_apk.
+# Output of "Generate Signed App Bundle or APK"; official builds are made and signed by F-Droid.
 /app/release/
 
 # For tools/generate_colors.mjs
