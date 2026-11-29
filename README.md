@@ -3,10 +3,34 @@
 Android version of Kyklop, a native app with a clean, modern interface for controlling robot vacuums running [Valetudo](https://valetudo.cloud).
 The app works exclusively on your local home network – no account, no cloud, no tracking.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/1-light-dark-dark.png">
+    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="400">
+  </picture>
+</p>
+
 - **Cleaning:** status, cleaning options, room, zone, and target selection on the map
 - **Routines:** Valetudo timers, startable immediately or on a schedule
 - **Options:** robot options, quirks, map editor, consumables, and updates
 - **Design:** clean, modern interface following Google's Material Design 3 guidelines
+
+## Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/2-map-dark.png">
+    <img src="docs/screenshots/2-map-light.png" alt="Modern map with rooms, zones and targets" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/3-routines-dark.png">
+    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/4-options-dark.png">
+    <img src="docs/screenshots/4-options-light.png" alt="Robot options and quirks" width="200">
+  </picture>
+</p>
 
 Kyklop is also available for iPhone: [kyklop-ios](https://github.com/scriptor-ger/kyklop-ios).
 The iOS app is the reference for this version; the sync status is in `IOS_SYNC.md`.
