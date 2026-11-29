@@ -117,8 +117,8 @@ All iOS files are ported.
 - Version numbers: the visible version (`versionName`) matches iOS `MARKETING_VERSION`; the build number
   (`versionCode`) is independent of iOS `CURRENT_PROJECT_VERSION`, because Android must increase it with
   every release and Android-only builds are possible. If a `versionName` is released again (Android-only
-  release without a new iOS version), it gets an additional digit (0.78 → 0.78.1 → 0.78.2) so Obtainium
-  detects the update; the next iOS version resets it (0.79).
+  release without a new iOS version), it gets an additional digit (0.78 → 0.78.1 → 0.78.2) so every release
+  has its own tag and version; the next iOS version resets it (0.79).
 - Generated texts are excluded from the lint spell check; spelling is maintained in iOS.
 - Swipe to delete, confirmation dialogs and selection menus are centralized in UIUtilities.kt
   (SwipeToDeleteBox, DestructiveConfirmation, MenuOptionRow) and used the same way everywhere.
@@ -178,7 +178,7 @@ All iOS files are ported.
    Afterwards always run `python3 tools/sync_strings.py ../kyklop-ios/kyklop_app/Localizable.xcstrings`.
 4. Adopt the visible version: enter `MARKETING_VERSION` from `kyklop.xcodeproj/project.pbxproj` as
    `versionName` in `app/build.gradle.kts`. `versionCode` stays independent and is only increased when
-   an Android version is released. If this `versionName` has already been published in kyklop_apk,
+   an Android version is released. If a tag `v<versionName>` already exists,
    append a digit for the next release (0.78.1).
 5. Check `./gradlew assembleDebug testDebugUnitTest lintDebug`.
 6. For UI changes, add previews and run `./gradlew updateDebugScreenshotTest --no-configuration-cache`,
