@@ -35,6 +35,41 @@ The app works exclusively on your local home network – no account, no cloud, n
 Kyklop is also available for iPhone: [kyklop-ios](https://github.com/scriptor-ger/kyklop-ios).
 The iOS app is the reference for this version; the sync status is in `IOS_SYNC.md`.
 
+## Installation
+
+Requirements: **Android 12 or newer**. Phone and robot vacuum must be on the same network.
+
+### Install and update automatically (recommended)
+
+With [Obtainium](https://obtainium.imranr.dev) you are notified about new versions and install them with
+one tap.
+
+1. Install Obtainium (download on the Obtainium website or via F-Droid).
+2. In Obtainium, tap **Add App**.
+3. Enter this address as the source:
+   ```
+   https://github.com/scriptor-ger/kyklop-android
+   ```
+4. Tap **Add**, then **Install**.
+
+If you previously added `https://github.com/scriptor-ger/kyklop_apk` in Obtainium, change the source to the
+address above. The APKs are signed with the same key, so the update installs normally and your settings
+are kept.
+
+### Install manually
+
+1. Download `kyklop-<version>.apk` from the [latest release](https://github.com/scriptor-ger/kyklop-android/releases/latest).
+2. Open the file and allow installation from this source.
+3. To update, install the new APK over the old one; your settings are kept.
+
+### Verify authenticity
+
+All APKs are signed with the same key. SHA-256 fingerprint of the certificate:
+
+```
+08:80:08:85:59:36:66:EC:CE:26:39:E6:E0:2E:5B:FD:8F:6C:1B:27:AB:C1:FF:68:E2:1D:F7:15:CB:76:F2:E8
+```
+
 ## Building
 
 Requirements: JDK 21, Android SDK (platform 37.1). Simply open the project in Android Studio, or:

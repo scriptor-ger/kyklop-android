@@ -1,13 +1,15 @@
-# Builds the signed release APK and publishes it as a release in scriptor-ger/kyklop_apk.
+# Builds the signed release APK and publishes it as a GitHub release of this repository.
 # Started manually: GitHub → kyklop-android → Actions → "Publish APK" → Run workflow.
-# The release notes are passed in when starting; the workflow appends the closing line with the version.
+# - No release v<versionName> yet: creates the tag on the current commit and the release with the notes
+#   passed in when starting; the workflow appends the closing line with the version.
+# - Tag or release already exists (e.g. created on the website): builds the tagged commit, attaches the
+#   APK and leaves an existing release text unchanged.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   KEYSTORE_BASE64     release keystore as Base64 text
 #   KEYSTORE_PASSWORD   password of the keystore
 #   KEY_ALIAS           alias of the key (optional; if missing, it is read from the keystore)
 #   KEY_PASSWORD        password of the key (often the same as the keystore password)
-#   APK_REPO_TOKEN      fine-grained token with "Contents: Read and write" for kyklop_apk only
 #
 # The official app opens the legal notice on the website, so no provider details are needed here.
 
@@ -17,20 +19,21 @@ on:
   workflow_dispatch:
     inputs:
       notes:
-        description: "Release notes: bullet points for users, one per line (separate lines with \\n in the input field)"
-        required: true
+        description: "Release notes: bullet points for users, one per line (separate lines with \\n in the input field); not used if the release already exists"
+        required: false
         type: string
 
+# Write access is needed to create the tag and the release; the built-in token is limited to this repository.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: release-apk
   cancel-in-progress: false
 
 env:
-  APK_REPO: scriptor-ger/kyklop_apk
-  # SHA-256 of the signing certificate as published in the README of kyklop_apk. If a built APK does
+  GH_REPO: ${{ github.repository }}
+  # SHA-256 of the signing certificate as published in the README. If a built APK does
   # not match (wrong keystore), the workflow stops before anything is published.
   EXPECTED_CERT_SHA256: "08800885593666ECCE2639E6E02E5BFD8F6C1B27ABC1FF68E21DF715CB76F2E8"
 
@@ -46,6 +49,9 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Tags are needed to build an existing release from its tagged commit.
+          fetch-depth: 0
 
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
@@ -62,17 +68,33 @@ jobs:
       - name: Read version and check whether it is already published
         id: version
         env:
-          GH_TOKEN: ${{ secrets.APK_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
         run: |
           name=$(sed -nE 's/^ *versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)
-          code=$(sed -nE 's/^ *versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts)
-          test -n "$name" && test -n "$code"
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          if gh release view "v$name" --repo "$APK_REPO" > /dev/null 2>&1; then
-            echo "::error::Version $name is already published in $APK_REPO. For a new APK, increase versionName (e.g. $name.1) and versionCode."
+          test -n "$name"
+          tag="v$name"
+          if gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "kyklop-$name.apk"; then
+            echo "::error::Version $name is already published with an APK. For a new APK, increase versionName (e.g. $name.1) and versionCode."
             exit 1
           fi
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            # The release belongs to the tagged commit, not to the current state of the branch.
+            git checkout -q "$tag"
+            test "$(sed -nE 's/^ *versionName = "([^"]+)".*/\1/p' app/build.gradle.kts)" = "$name" \
+              || { echo "::error::The tag $tag points to a commit with a different versionName."; exit 1; }
+          fi
+          if gh release view "$tag" > /dev/null 2>&1; then mode=upload; else mode=create; fi
+          if [ "$mode" = create ] && [ -z "$NOTES" ]; then
+            echo "::error::Release notes are required for a new release."
+            exit 1
+          fi
+          code=$(sed -nE 's/^ *versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts)
+          test -n "$code"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
       - name: Provide keystore
         env:
@@ -113,18 +135,25 @@ jobs:
           fi
           cp "$apk" "kyklop-${{ steps.version.outputs.name }}.apk"
 
-      - name: Create release in kyklop_apk
+      - name: Publish release
         env:
-          GH_TOKEN: ${{ secrets.APK_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.version.outputs.name }}
           CODE: ${{ steps.version.outputs.code }}
+          SHA: ${{ steps.version.outputs.sha }}
+          MODE: ${{ steps.version.outputs.mode }}
           NOTES: ${{ inputs.notes }}
         run: |
+          if [ "$MODE" = upload ]; then
+            gh release upload "v$NAME" "kyklop-$NAME.apk"
+            exit 0
+          fi
           # Real line breaks (API) and "\n" from the input field on the website are treated the same.
           notes=$(printf '%s' "$NOTES" | sed 's/\\n/\n/g')
-          body="$notes"$'\n\n'"Version $NAME (Build $CODE). Installation und automatische Updates: siehe README."
+          body="$notes"$'\n\n'"Version $NAME (build $CODE). Installation and automatic updates: see README."
+          # Creates the tag on the built commit if it does not exist yet; F-Droid detects new versions by it.
           gh release create "v$NAME" "kyklop-$NAME.apk" \
-            --repo "$APK_REPO" \
+            --target "$SHA" \
             --title "Kyklop $NAME" \
             --notes "$body"
 

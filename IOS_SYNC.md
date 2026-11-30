@@ -178,7 +178,7 @@ All iOS files are ported.
    Afterwards always run `python3 tools/sync_strings.py ../kyklop-ios/kyklop_app/Localizable.xcstrings`.
 4. Adopt the visible version: enter `MARKETING_VERSION` from `kyklop.xcodeproj/project.pbxproj` as
    `versionName` in `app/build.gradle.kts`. `versionCode` stays independent and is only increased when
-   an Android version is released. If this `versionName` has already been published in kyklop_apk,
+   an Android version is released. If a release `v<versionName>` already exists,
    append a digit for the next release (0.78.1).
 5. Check `./gradlew assembleDebug testDebugUnitTest lintDebug`.
 6. For UI changes, add previews and run `./gradlew updateDebugScreenshotTest --no-configuration-cache`,
