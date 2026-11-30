@@ -39,6 +39,9 @@ The iOS app is the reference for this version; the sync status is in `IOS_SYNC.m
 
 Requirements: **Android 12 or newer**. Phone and robot vacuum must be on the same network.
 
+Kyklop is currently distributed as a signed APK via the [releases](https://github.com/scriptor-ger/kyklop-android/releases)
+of this repository. A release on [F-Droid](https://f-droid.org) is planned for 2027.
+
 ### Install and update automatically (recommended)
 
 With [Obtainium](https://obtainium.imranr.dev) you are notified about new versions and install them with
@@ -84,6 +87,12 @@ The legal notice of the official app (application ID `de.moritzclauss.kyklop`) i
 [moritzclauss.de/impressum](https://moritzclauss.de/impressum). If you distribute the app under your own
 application ID, it shows a legal notice inside the app instead: copy `legal.properties.example` to
 `legal.properties` and enter your own details (the file is ignored by Git).
+
+## Security
+
+Please do not report security vulnerabilities in public issues. Use GitHub's
+[private vulnerability reporting](https://github.com/scriptor-ger/kyklop-android/security/advisories/new)
+instead; details are in [`SECURITY.md`](SECURITY.md).
 
 ## License
 
