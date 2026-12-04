@@ -143,9 +143,11 @@ data class SelectionOptionProperties(
     val supportedIntervals: List<String>? = null,
     val supportedRoutes: List<String>? = null,
     val supportedTemperatures: List<String>? = null,
+    val supportedDurations: List<String>? = null,
 ) {
     val supportedValues: List<String>
-        get() = supportedModes ?: supportedIntervals ?: supportedRoutes ?: supportedTemperatures ?: emptyList()
+        get() = supportedModes ?: supportedIntervals ?: supportedRoutes ?: supportedTemperatures ?: supportedDurations
+            ?: emptyList()
 }
 
 /**
@@ -202,11 +204,18 @@ private data class SpeakerVolumeRequest(val action: String = "set_volume", val v
 @Serializable
 data class RobotInfo(val manufacturer: String, val modelName: String)
 
-/** A total statistic; `type` is `count`, `time` (seconds) or `area` (square centimeters). */
+/**
+ * A total or current statistic; `type` is `count`, `time` (seconds) or `area` (square centimeters). Title and
+ * formatted value come from [ValetudoDisplayText.statisticTitle] and [ValetudoDisplayText.statisticValue].
+ */
 @Serializable
 data class RobotStatistic(val type: String, val value: Double) {
     val id: String get() = type
 }
+
+/** Answer to an event that asks for a decision, e.g. `PendingMapChangeValetudoEvent`. */
+@Serializable
+private data class EventInteractionRequest(val interaction: String)
 
 /** Response of `/api/v2/valetudo/version`. */
 @Serializable
@@ -511,6 +520,10 @@ class ValetudoClient {
     suspend fun fetchTotalStatistics(configuration: RobotConfiguration): List<RobotStatistic> =
         get("api/v2/robot/capabilities/TotalStatisticsCapability", configuration)
 
+    /** Statistics of the running or most recently finished cleanup. */
+    suspend fun fetchCurrentStatistics(configuration: RobotConfiguration): List<RobotStatistic> =
+        get("api/v2/robot/capabilities/CurrentStatisticsCapability", configuration)
+
     /** Valetudo returns timers as an object keyed by ID. */
     suspend fun fetchTimers(configuration: RobotConfiguration): List<RobotTimer> =
         get<Map<String, RobotTimer>>("api/v2/timers", configuration).values
@@ -553,6 +566,10 @@ class ValetudoClient {
         val text = ValetudoHTTP.send(ValetudoHTTP.request("api/v2/events", configuration))
         return decodeEvents(text).sortedByDescending { it.timestamp }
     }
+
+    /** Answers an event that asks for a decision; [interaction] is `yes` or `no`. */
+    suspend fun interactWithEvent(id: String, interaction: String, configuration: RobotConfiguration) =
+        sendJSON("api/v2/events/$id/interact", "PUT", EventInteractionRequest(interaction), configuration)
 
     suspend fun selectPreset(preset: String, capability: String, configuration: RobotConfiguration) =
         sendJSON("api/v2/robot/capabilities/$capability/preset", "PUT", mapOf("name" to preset), configuration)
@@ -771,6 +788,8 @@ class RobotConnection(
     var events by mutableStateOf<List<RobotEvent>>(emptyList()); private set
     /** `null` as long as the statistics have never been loaded. */
     var totalStatistics by mutableStateOf<List<RobotStatistic>?>(null); private set
+    /** Statistics of the running or last cleanup; `null` as long as they have never been loaded. */
+    var currentStatistics by mutableStateOf<List<RobotStatistic>?>(null); private set
     var isRefreshing by mutableStateOf(false); private set
     private var isRefreshingDetails = false
     var isSendingCommand by mutableStateOf(false); private set
@@ -1074,6 +1093,22 @@ class RobotConnection(
         // On failure the previous statistics remain; without any, they count as empty so no loading indicator
         // gets stuck.
         totalStatistics = runCatchingNonCancellation { client.fetchTotalStatistics(configuration) } ?: totalStatistics ?: emptyList()
+    }
+
+    suspend fun refreshCurrentStatistics() {
+        if ("CurrentStatisticsCapability" !in controls.capabilities) {
+            currentStatistics = emptyList()
+            return
+        }
+        // Same error handling as the total statistics.
+        currentStatistics = runCatchingNonCancellation { client.fetchCurrentStatistics(configuration) }
+            ?: currentStatistics ?: emptyList()
+    }
+
+    /** Accepts or rejects a pending map change via its event. Rejecting discards the new map. */
+    suspend fun answerPendingMapChange(eventID: String, accept: Boolean) {
+        sendCommand { client.interactWithEvent(eventID, if (accept) "yes" else "no", configuration) }
+        refreshEvents()
     }
 
     /** Automatic update check, at most once a month and only if enabled for this robot. */
@@ -1456,6 +1491,7 @@ class RobotConnection(
         segments: List<RobotSegment> = emptyList(),
         robotInfo: RobotInfo? = null,
         errorMessage: UiText? = null,
+        currentStatistics: List<RobotStatistic>? = null,
     ) {
         this.snapshot = snapshot
         this.controls = controls
@@ -1464,6 +1500,7 @@ class RobotConnection(
         this.segments = segments
         this.robotInfo = robotInfo
         this.errorMessage = errorMessage
+        this.currentStatistics = currentStatistics
     }
 
     /** Sets sample routines for previews and screenshot tests, without network access. */

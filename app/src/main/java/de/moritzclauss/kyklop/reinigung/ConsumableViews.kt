@@ -60,9 +60,11 @@ import de.moritzclauss.kyklop.main.NavigationChevron
 import de.moritzclauss.kyklop.main.OptionRow
 import de.moritzclauss.kyklop.main.RobotConnection
 import de.moritzclauss.kyklop.main.RobotConsumable
+import de.moritzclauss.kyklop.main.RobotStatistic
 import de.moritzclauss.kyklop.main.SectionHeader
 import de.moritzclauss.kyklop.main.ValetudoDisplayText
 import de.moritzclauss.kyklop.main.ValetudoValueCategory
+import de.moritzclauss.kyklop.main.andList
 import de.moritzclauss.kyklop.main.asString
 import de.moritzclauss.kyklop.main.consumableDurationText
 import de.moritzclauss.kyklop.main.consumableImage
@@ -73,6 +75,8 @@ import de.moritzclauss.kyklop.main.readableWidth
 import de.moritzclauss.kyklop.ui.theme.LocalStatusColors
 import de.moritzclauss.kyklop.ui.theme.StatusColors
 import java.text.NumberFormat
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** List with pull to refresh at a readable width; shared frame of the detail screens. */
@@ -366,19 +370,40 @@ private val MANUAL_STATION_ACTION_CAPABILITIES = setOf(
     "MopDockDryManualTriggerCapability",
 )
 
-/** Robot details opened from the status card: dock actions, components and consumables. */
+/**
+ * Robot details opened from the status card: dock actions, manual control, current cleanup statistics,
+ * components and consumables.
+ */
 @Composable
 fun RobotOverviewView(connection: RobotConnection, navigate: (CleaningRoute) -> Unit, onBack: () -> Unit) {
     val hasStationComponents = !connection.snapshot?.dockComponents.isNullOrEmpty()
     val hasManualStationActions = connection.controls.capabilities.any { it in MANUAL_STATION_ACTION_CAPABILITIES }
     val supportsConsumables = "ConsumableMonitoringCapability" in connection.controls.capabilities
+    val manualControlKind = ManualControlSession.Kind.from(connection.controls.capabilities)
+    val supportsCurrentStatistics = connection.isConnected && "CurrentStatisticsCapability" in connection.controls.capabilities
+    val isBusy = connection.isRobotOperationActive
+    // The count is left out: shown without a title it would be a bare number, and for a single cleanup it
+    // carries no information.
+    val currentStatistics = connection.currentStatistics?.filter { it.type != "count" }
+        ?.takeIf { supportsCurrentStatistics && it.isNotEmpty() }
     LaunchedEffect(connection) { connection.refreshConsumables() }
+    // While the robot is cleaning the values keep changing, so they are reloaded periodically; otherwise
+    // loading once is enough.
+    LaunchedEffect(connection, supportsCurrentStatistics, isBusy) {
+        if (!supportsCurrentStatistics) return@LaunchedEffect
+        do {
+            connection.refreshCurrentStatistics()
+            if (!connection.isRobotOperationActive) break
+            delay(10.seconds)
+        } while (true)
+    }
 
     KyklopScreen(title = connection.robotTitle.asString(), onBack = onBack) { padding ->
         RefreshableList(
             onRefresh = {
                 connection.refresh()
                 connection.refreshConsumables()
+                if (supportsCurrentStatistics) connection.refreshCurrentStatistics()
             },
             modifier = Modifier.padding(padding),
         ) {
@@ -388,6 +413,26 @@ fun RobotOverviewView(connection: RobotConnection, navigate: (CleaningRoute) -> 
                 item { SectionHeader(stringResource(R.string.dock_title)) }
                 item { StationActions(connection) }
             }
+            if (connection.isConnected && (manualControlKind != null || currentStatistics != null)) {
+                item { SectionHeader(stringResource(R.string.robot_section)) }
+                if (manualControlKind != null) {
+                    // Not available while the robot is busy.
+                    item {
+                        OptionRow(
+                            title = stringResource(R.string.manualControl_title),
+                            icon = R.drawable.ic_gamepad,
+                            subtitle = if (isBusy) stringResource(R.string.manualControl_unavailableWhileBusy) else null,
+                            onClick = { navigate(CleaningRoute.ManualControl(manualControlKind)) },
+                            enabled = !isBusy,
+                            navigates = true,
+                        )
+                    }
+                }
+                if (currentStatistics != null) {
+                    item { CurrentStatisticsRow(currentStatistics, isRunning = isBusy) }
+                }
+            }
+            // Maintenance concerns both robot and dock, so it follows both sections.
             if (connection.isConnected && (supportsConsumables || hasStationComponents)) {
                 item { SectionHeader(stringResource(R.string.robot_maintenance_section)) }
                 if (supportsConsumables) {
@@ -415,6 +460,30 @@ fun RobotOverviewView(connection: RobotConnection, navigate: (CleaningRoute) -> 
             }
         }
     }
+}
+
+/**
+ * Statistics of the running or last cleanup side by side; their units make them distinguishable, and
+ * TalkBack reads each value with its title.
+ */
+@Composable
+private fun CurrentStatisticsRow(statistics: List<RobotStatistic>, isRunning: Boolean) {
+    val resources = LocalResources.current
+    val title = stringResource(if (isRunning) R.string.robot_currentStatistics_running else R.string.robot_currentStatistics_last)
+    val spoken = andList(
+        statistics.map { "${ValetudoDisplayText.statisticTitle(resources, it.type)} ${ValetudoDisplayText.statisticValue(it)}" },
+    )
+    OptionRow(
+        title = title,
+        icon = R.drawable.ic_timer,
+        modifier = Modifier.clearAndSetSemantics { contentDescription = "$title, $spoken" },
+        trailing = {
+            Text(
+                statistics.joinToString(" · ") { ValetudoDisplayText.statisticValue(it) },
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
+    )
 }
 
 /** Manual dock actions the robot supports. */
@@ -546,11 +615,13 @@ fun RobotStatusCard(connection: RobotConnection, onClick: (() -> Unit)?, modifie
                 if (connection.isRefreshing) {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 } else if (generalWarning != null) {
-                    // Only the symbol, as in iOS; TalkBack reads "Attention required".
+                    // Only the symbol, as in iOS; TalkBack reads "Attention required". Kept in the card's
+                    // secondary color: severity is conveyed by the symbol shape here, color is reserved for the
+                    // maintenance details.
                     Icon(
                         painterResource(generalWarning.icon),
                         contentDescription = stringResource(R.string.robot_attention),
-                        tint = generalWarning.color(colors),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }

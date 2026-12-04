@@ -5,10 +5,15 @@
 package de.moritzclauss.kyklop
 
 import android.content.res.Configuration
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
@@ -31,6 +36,7 @@ import de.moritzclauss.kyklop.main.RobotDefaultsKey
 import de.moritzclauss.kyklop.main.RobotEvent
 import de.moritzclauss.kyklop.main.RobotInfo
 import de.moritzclauss.kyklop.main.RobotSnapshot
+import de.moritzclauss.kyklop.main.RobotStatistic
 import de.moritzclauss.kyklop.main.RobotStore
 import de.moritzclauss.kyklop.main.SecretCipher
 import de.moritzclauss.kyklop.main.SetupView
@@ -39,6 +45,11 @@ import de.moritzclauss.kyklop.karte.MapSelectionMode
 import de.moritzclauss.kyklop.karte.ValetudoMap
 import de.moritzclauss.kyklop.karte.ValetudoMapStore
 import de.moritzclauss.kyklop.main.MapCoordinate
+import de.moritzclauss.kyklop.reinigung.ManualControlArea
+import de.moritzclauss.kyklop.reinigung.ManualControlJoystick
+import de.moritzclauss.kyklop.reinigung.ManualControlPad
+import de.moritzclauss.kyklop.reinigung.ManualControlSession
+import de.moritzclauss.kyklop.reinigung.ManualMovementCommand
 import de.moritzclauss.kyklop.reinigung.NotificationsView
 import de.moritzclauss.kyklop.reinigung.SelectionContent
 import de.moritzclauss.kyklop.main.RobotTimer
@@ -81,7 +92,14 @@ private fun PreviewEnvironment(content: @Composable (RobotConnection) -> Unit) {
                     mopAttached = true,
                 ),
                 controls = RobotControls(
-                    capabilities = setOf("BasicControlCapability", "MapSegmentationCapability", "AutoEmptyDockManualTriggerCapability"),
+                    capabilities = setOf(
+                        "BasicControlCapability",
+                        "MapSegmentationCapability",
+                        "AutoEmptyDockManualTriggerCapability",
+                        "HighResolutionManualControlCapability",
+                        "CurrentStatisticsCapability",
+                        "PendingMapChangeHandlingCapability",
+                    ),
                     operationModes = listOf("vacuum", "mop", "vacuum_and_mop"),
                     fanSpeeds = listOf("low", "medium", "high", "max"),
                     waterGrades = listOf("low", "medium", "high"),
@@ -94,6 +112,14 @@ private fun PreviewEnvironment(content: @Composable (RobotConnection) -> Unit) {
                     RobotEvent(
                         id = "1", timestamp = "2026-11-18T10:00:00.000Z", kind = "DustBinFullValetudoEvent", processed = false,
                     ),
+                    RobotEvent(
+                        id = "2", timestamp = "2026-11-19T08:30:00.000Z", kind = "PendingMapChangeValetudoEvent", processed = false,
+                    ),
+                ),
+                currentStatistics = listOf(
+                    RobotStatistic("time", 2580.0),
+                    RobotStatistic("area", 412000.0),
+                    RobotStatistic("count", 1.0),
                 ),
                 robotInfo = RobotInfo("Dreame", "L10s Ultra"),
             )
@@ -132,6 +158,41 @@ fun OverviewPreview() = PreviewEnvironment { RobotOverviewView(it, {}, {}) }
 @Preview(name = "Notifications_dark", device = "spec:width=411dp,height=891dp", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 fun NotificationsPreview() = PreviewEnvironment { NotificationsView(it, {}) }
+
+@PreviewTest
+@Preview(name = "ManualControl_start", device = "spec:width=411dp,height=500dp")
+@Composable
+fun ManualControlStartPreview() = PreviewEnvironment { connection ->
+    val session = remember { ManualControlSession(ManualControlSession.Kind.HighResolution, connection.configuration) }
+    ManualControlArea(session, isConfirmed = false, onConfirm = {})
+}
+
+@PreviewTest
+@Preview(name = "ManualControl_joystick", device = "spec:width=411dp,height=400dp")
+@Preview(name = "ManualControl_joystick_dark", device = "spec:width=411dp,height=400dp", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+fun ManualControlJoystickPreview() = PreviewEnvironment {
+    Surface { Box(Modifier.fillMaxSize(), Alignment.Center) { ManualControlJoystick(enabled = true) {} } }
+}
+
+@PreviewTest
+@Preview(name = "ManualControl_pad", device = "spec:width=411dp,height=400dp")
+@Preview(name = "ManualControl_pad_dark", device = "spec:width=411dp,height=400dp", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+fun ManualControlPadPreview() = PreviewEnvironment {
+    Surface {
+        Box(Modifier.fillMaxSize(), Alignment.Center) {
+            ManualControlPad(
+                supportedCommands = setOf(
+                    ManualMovementCommand.Forward,
+                    ManualMovementCommand.Backward,
+                    ManualMovementCommand.RotateClockwise,
+                ),
+                enabled = true,
+            ) {}
+        }
+    }
+}
 
 @PreviewTest
 @Preview(name = "Onboarding", device = "spec:width=411dp,height=891dp")

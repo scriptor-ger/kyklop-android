@@ -133,3 +133,11 @@ volume_up                       # speaker.wave.2
 speaker                         # speaker.trianglebadge.exclamationmark
 graphic_eq                      # waveform.mid
 lightbulb                       # lightbulb
+hourglass                # hourglass (auto-empty duration)
+av_timer                 # timer (mop drying time)
+timer                    # stopwatch (current cleanup statistics)
+gamepad                  # dpad (manual control)
+arrow_upward             # arrow.up (manual control: forward)
+arrow_downward           # arrow.down (manual control: backward)
+rotate_left              # arrow.counterclockwise (manual control: turn left)
+rotate_right             # arrow.clockwise (manual control: turn right)

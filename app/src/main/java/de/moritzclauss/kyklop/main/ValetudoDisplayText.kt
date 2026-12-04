@@ -4,7 +4,12 @@
 package de.moritzclauss.kyklop.main
 
 import android.content.res.Resources
+import android.icu.text.MeasureFormat
+import android.icu.text.NumberFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import de.moritzclauss.kyklop.R
+import java.util.Locale
 
 /**
  * The kind of Valetudo value to translate; the same raw value can mean different things depending on context.
@@ -30,6 +35,45 @@ enum class ValetudoValueCategory {
  * from newer Valetudo versions still display sensibly.
  */
 object ValetudoDisplayText {
+    /** Localized title of a Valetudo statistic (total or current). */
+    fun statisticTitle(resources: Resources, type: String): String = when (type) {
+        "count" -> resources.getString(R.string.robotInfo_statistics_cleanups)
+        "time" -> resources.getString(R.string.robotInfo_statistics_time)
+        "area" -> resources.getString(R.string.robotInfo_statistics_area)
+        else -> type.replace("_", " ").replaceFirstChar { it.uppercase() }
+    }
+
+    /** Formatted value of a statistic; Valetudo reports time in seconds and area in square centimeters. */
+    fun statisticValue(statistic: RobotStatistic): String {
+        val locale = Locale.getDefault()
+        return when (statistic.type) {
+            "count" -> NumberFormat.getIntegerInstance(locale).format(statistic.value)
+            "time" -> {
+                // At most two abbreviated units out of days, hours and minutes.
+                val totalMinutes = (statistic.value / 60).toLong()
+                val parts = listOf(
+                    totalMinutes / 1_440 to MeasureUnit.DAY,
+                    totalMinutes % 1_440 / 60 to MeasureUnit.HOUR,
+                    totalMinutes % 60 to MeasureUnit.MINUTE,
+                ).dropWhile { it.first == 0L }.take(2).filter { it.first > 0 }
+                    .ifEmpty { listOf(0L to MeasureUnit.MINUTE) }
+                MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
+                    .formatMeasures(*parts.map { Measure(it.first, it.second) }.toTypedArray())
+            }
+            "area" -> {
+                // Whole square meters, as in iOS.
+                val number = NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 0 }
+                MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT, number)
+                    .format(Measure(statistic.value / 10_000, MeasureUnit.SQUARE_METER))
+            }
+            else -> NumberFormat.getNumberInstance(locale).format(statistic.value)
+        }
+    }
+
+    /** Hours as an abbreviated duration, e.g. "3 hr" or "3 Std.", for drying times such as `3h`. */
+    fun hours(hours: Int): String =
+        MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).format(Measure(hours, MeasureUnit.HOUR))
+
     /** Localized text for a raw value of the given category. */
     fun text(resources: Resources, rawValue: String, category: ValetudoValueCategory): String {
         val value = normalized(rawValue)

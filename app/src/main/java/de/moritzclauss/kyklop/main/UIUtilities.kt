@@ -907,6 +907,9 @@ fun orList(resources: Resources, items: List<String>): String {
     return items.dropLast(1).joinToString(", ") + " " + resources.getString(R.string.list_or_android) + " " + items.last()
 }
 
+/** Enumeration with "and" according to the locale, e.g. "a, b and c" (iOS: `.list(type: .and)`). */
+fun andList(items: List<String>): String = android.icu.text.ListFormatter.getInstance().format(items)
+
 /** Material time picker in a dialog; 12- or 24-hour format according to the system setting. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

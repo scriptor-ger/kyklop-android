@@ -128,6 +128,7 @@ object RobotOptions {
     /** Capabilities the app presents as robot options. */
     val optionCapabilities = setOf(
         "AutoEmptyDockAutoEmptyIntervalControlCapability",
+        "AutoEmptyDockAutoEmptyDurationControlCapability",
         "CameraLightControlCapability",
         "CarpetModeControlCapability",
         "CarpetSensorModeControlCapability",
@@ -137,6 +138,7 @@ object RobotOptions {
         "FloorMaterialDirectionAwareNavigationControlCapability",
         "KeyLockCapability",
         "MopDockMopAutoDryingControlCapability",
+        "MopDockMopDryingTimeControlCapability",
         "MopDockMopWashTemperatureControlCapability",
         "MopExtensionControlCapability",
         "MopExtensionFurnitureLegHandlingControlCapability",
@@ -186,7 +188,9 @@ object RobotOptions {
         "CameraLightControlCapability",
         -> RobotOptionCategory.Perception
         "AutoEmptyDockAutoEmptyIntervalControlCapability",
+        "AutoEmptyDockAutoEmptyDurationControlCapability",
         "MopDockMopAutoDryingControlCapability",
+        "MopDockMopDryingTimeControlCapability",
         "MopDockMopWashTemperatureControlCapability",
         -> RobotOptionCategory.Dock
         else -> RobotOptionCategory.Misc
@@ -196,6 +200,7 @@ object RobotOptions {
     @StringRes
     fun explanation(capability: String): Int? = when (capability) {
         "AutoEmptyDockAutoEmptyIntervalControlCapability" -> R.string.robot_option_autoEmpty_explanation
+        "AutoEmptyDockAutoEmptyDurationControlCapability" -> R.string.robot_option_autoEmptyDuration_explanation
         "CameraLightControlCapability" -> R.string.robot_option_cameraLight_explanation
         "CarpetModeControlCapability" -> R.string.robot_option_carpetMode_explanation
         "CarpetSensorModeControlCapability" -> R.string.robot_option_carpetSensor_explanation
@@ -205,6 +210,7 @@ object RobotOptions {
         "FloorMaterialDirectionAwareNavigationControlCapability" -> R.string.robot_option_materialAlignedNavigation_explanation
         "KeyLockCapability" -> R.string.robot_option_keyLock_explanation
         "MopDockMopAutoDryingControlCapability" -> R.string.robot_option_autoDrying_explanation
+        "MopDockMopDryingTimeControlCapability" -> R.string.robot_option_dryingTime_explanation
         "MopDockMopWashTemperatureControlCapability" -> R.string.robot_option_washTemperature_explanation
         "MopExtensionControlCapability" -> R.string.robot_option_mopExtension_explanation
         "MopExtensionFurnitureLegHandlingControlCapability" -> R.string.robot_option_furnitureLegs_explanation
@@ -222,6 +228,7 @@ object RobotOptions {
     @StringRes
     fun title(capability: String): Int? = when (capability) {
         "AutoEmptyDockAutoEmptyIntervalControlCapability" -> R.string.robot_option_autoEmpty
+        "AutoEmptyDockAutoEmptyDurationControlCapability" -> R.string.robot_option_autoEmptyDuration
         "CameraLightControlCapability" -> R.string.robot_option_cameraLight
         "CarpetModeControlCapability" -> R.string.robot_option_carpetMode
         "CarpetSensorModeControlCapability" -> R.string.robot_option_carpetSensor
@@ -231,6 +238,7 @@ object RobotOptions {
         "FloorMaterialDirectionAwareNavigationControlCapability" -> R.string.robot_option_materialAlignedNavigation
         "KeyLockCapability" -> R.string.robot_option_keyLock
         "MopDockMopAutoDryingControlCapability" -> R.string.robot_option_autoDrying
+        "MopDockMopDryingTimeControlCapability" -> R.string.robot_option_dryingTime
         "MopDockMopWashTemperatureControlCapability" -> R.string.robot_option_washTemperature
         "MopExtensionControlCapability" -> R.string.robot_option_mopExtension
         "MopExtensionFurnitureLegHandlingControlCapability" -> R.string.robot_option_furnitureLegs
@@ -248,6 +256,7 @@ object RobotOptions {
     @DrawableRes
     fun image(capability: String): Int = when (capability) {
         "AutoEmptyDockAutoEmptyIntervalControlCapability" -> R.drawable.ic_delete_sweep
+        "AutoEmptyDockAutoEmptyDurationControlCapability" -> R.drawable.ic_hourglass
         "CameraLightControlCapability" -> R.drawable.ic_flashlight_on
         "CarpetModeControlCapability", "CarpetSensorModeControlCapability" -> R.drawable.ic_grid_on
         "CleanRouteControlCapability" -> R.drawable.ic_route
@@ -256,6 +265,7 @@ object RobotOptions {
         "FloorMaterialDirectionAwareNavigationControlCapability" -> R.drawable.ic_alt_route
         "KeyLockCapability" -> R.drawable.ic_lock
         "MopDockMopAutoDryingControlCapability" -> R.drawable.ic_heat
+        "MopDockMopDryingTimeControlCapability" -> R.drawable.ic_av_timer
         "MopDockMopWashTemperatureControlCapability" -> R.drawable.ic_thermostat
         "MopExtensionControlCapability" -> R.drawable.ic_water_drop_fill1
         "MopExtensionFurnitureLegHandlingControlCapability" -> R.drawable.ic_table_restaurant
@@ -272,6 +282,8 @@ object RobotOptions {
     /** How a capability is controlled. */
     fun kind(capability: String): RobotOption.Kind = when (capability) {
         "AutoEmptyDockAutoEmptyIntervalControlCapability" -> RobotOption.Kind.Selection("interval")
+        "AutoEmptyDockAutoEmptyDurationControlCapability", "MopDockMopDryingTimeControlCapability" ->
+            RobotOption.Kind.Selection("duration")
         "CarpetSensorModeControlCapability" -> RobotOption.Kind.Selection("mode")
         "CleanRouteControlCapability" -> RobotOption.Kind.Selection("route")
         "MopDockMopWashTemperatureControlCapability" -> RobotOption.Kind.Selection("temperature")
@@ -287,8 +299,38 @@ object RobotOptions {
         if (option.id == "CarpetSensorModeControlCapability") {
             return ValetudoDisplayText.text(resources, value.rawValue, ValetudoValueCategory.CarpetSensorMode)
         }
+        if (option.id == "MopDockMopDryingTimeControlCapability") return dryingTimeText(resources, value.rawValue)
+        if (option.id == "AutoEmptyDockAutoEmptyDurationControlCapability" && value.rawValue == "auto") {
+            return resources.getString(R.string.robot_option_autoEmptyDuration_auto)
+        }
         return ValetudoQuirkText.option(resources, value.rawValue)
     }
+
+    /** Drying times such as `3h` are formatted for the current locale; `cold` and `quiet` are drying modes. */
+    private fun dryingTimeText(resources: Resources, rawValue: String): String {
+        val hours = rawValue.removeSuffix("h").takeIf { rawValue.endsWith("h") }?.toIntOrNull()
+        return when {
+            rawValue == "cold" -> resources.getString(R.string.robot_option_dryingTime_cold)
+            rawValue == "quiet" -> resources.getString(R.string.robot_option_dryingTime_quiet)
+            hours != null -> ValetudoDisplayText.hours(hours)
+            else -> ValetudoQuirkText.option(resources, rawValue)
+        }
+    }
+
+    /**
+     * Dock options related to each other stay together, each switch followed by its setting; all other options
+     * are sorted by title.
+     */
+    private val dockOptionOrder = listOf(
+        "AutoEmptyDockAutoEmptyIntervalControlCapability",
+        "AutoEmptyDockAutoEmptyDurationControlCapability",
+        "MopDockMopWashTemperatureControlCapability",
+        "MopDockMopAutoDryingControlCapability",
+        "MopDockMopDryingTimeControlCapability",
+    )
+
+    /** Position in [dockOptionOrder]; options outside it come afterwards. */
+    fun dockOrder(option: RobotOption): Int = dockOptionOrder.indexOf(option.id).let { if (it < 0) dockOptionOrder.size else it }
 
     /**
      * Current value of an option as text; `null` if the option has no value field or it is not loaded yet.
@@ -314,7 +356,10 @@ fun RobotOptionsView(
         connection.controls.capabilities
             .filter { it in RobotOptions.optionCapabilities && RobotOptions.category(it) == category }
             .map { RobotOptions.option(it) }
-            .sortedWith { first, second -> collator.compare(first.title(resources), second.title(resources)) }
+            .sortedWith(
+                compareBy<RobotOption> { RobotOptions.dockOrder(it) }
+                    .thenComparator { first, second -> collator.compare(first.title(resources), second.title(resources)) },
+            )
     val readableOptionIDs = options.filter { it.id != RobotOption.LOCATE.id }.map { it.id }
     val selectionOptionIDs = options.filter { it.kind is RobotOption.Kind.Selection }.map { it.id }
     val favorites = rememberStoredIDSet(RobotDefaultsKey.FavoriteRobotOptions)
@@ -342,7 +387,7 @@ fun RobotOptionsView(
                     RobotOptionRow(connection, option, onOpenDetail, onLongClick, showsFavoriteBadge = isFavorite)
                 }
             }
-            item { SectionFooter(stringResource(R.string.robot_options_favoriteHint)) }
+            item { SectionFooter(stringResource(R.string.robot_options_favoriteHint_android)) }
         }
     }
 }

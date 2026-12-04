@@ -4,9 +4,6 @@
 
 package de.moritzclauss.kyklop.optionen
 
-import android.icu.text.MeasureFormat
-import android.icu.util.Measure
-import android.icu.util.MeasureUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,18 +47,16 @@ import de.moritzclauss.kyklop.main.LocalRobotStore
 import de.moritzclauss.kyklop.main.RobotConfiguration
 import de.moritzclauss.kyklop.main.RobotConnection
 import de.moritzclauss.kyklop.main.RobotConnectionFields
-import de.moritzclauss.kyklop.main.RobotStatistic
 import de.moritzclauss.kyklop.main.SectionFooter
 import de.moritzclauss.kyklop.main.SectionHeader
 import de.moritzclauss.kyklop.main.UiText
+import de.moritzclauss.kyklop.main.ValetudoDisplayText
 import de.moritzclauss.kyklop.main.entered
 import de.moritzclauss.kyklop.main.isAddressValid
 import de.moritzclauss.kyklop.main.readableWidth
 import de.moritzclauss.kyklop.main.valetudoDisplayDescription
 import de.moritzclauss.kyklop.main.verify
 import de.moritzclauss.kyklop.reinigung.RefreshableList
-import java.text.NumberFormat
-import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -71,6 +67,7 @@ fun RobotAboutView(connection: RobotConnection, removeRobot: () -> Unit, onEditC
     val isConnected = connection.errorMessage == null
     // Without a connection, statistics return nothing and the section would keep loading.
     val hasStatistics = isConnected && "TotalStatisticsCapability" in connection.controls.capabilities
+    val resources = LocalResources.current
     var showsRemoveConfirmation by remember { mutableStateOf(false) }
 
     // Runs again as soon as statistics become available, e.g. when the connection returns.
@@ -134,7 +131,10 @@ fun RobotAboutView(connection: RobotConnection, removeRobot: () -> Unit, onEditC
                     }
                 } else {
                     statistics.forEach { statistic ->
-                        item(key = statistic.id) { LabeledContent(statisticTitle(statistic.type), statisticValue(statistic)) }
+                        item(key = statistic.id) { LabeledContent(
+                                ValetudoDisplayText.statisticTitle(resources, statistic.type),
+                                ValetudoDisplayText.statisticValue(statistic),
+                            ) }
                     }
                 }
             }
@@ -157,42 +157,6 @@ fun RobotAboutView(connection: RobotConnection, removeRobot: () -> Unit, onEditC
             onConfirm = removeRobot,
             onDismiss = { showsRemoveConfirmation = false },
         )
-    }
-}
-
-/** Localized title of a Valetudo total statistic. */
-@Composable
-private fun statisticTitle(type: String): String = when (type) {
-    "count" -> stringResource(R.string.robotInfo_statistics_cleanups)
-    "time" -> stringResource(R.string.robotInfo_statistics_time)
-    "area" -> stringResource(R.string.robotInfo_statistics_area)
-    else -> type.replace("_", " ").replaceFirstChar { it.uppercase() }
-}
-
-/** Valetudo reports time in seconds and area in square centimeters. */
-private fun statisticValue(statistic: RobotStatistic): String {
-    val locale = Locale.getDefault()
-    return when (statistic.type) {
-        "count" -> NumberFormat.getIntegerInstance().format(statistic.value)
-        "time" -> {
-            // At most two abbreviated units out of days, hours and minutes.
-            val totalMinutes = (statistic.value / 60).toLong()
-            val parts = listOf(
-                totalMinutes / 1_440 to MeasureUnit.DAY,
-                totalMinutes % 1_440 / 60 to MeasureUnit.HOUR,
-                totalMinutes % 60 to MeasureUnit.MINUTE,
-            ).dropWhile { it.first == 0L }.take(2).filter { it.first > 0 }
-                .ifEmpty { listOf(0L to MeasureUnit.MINUTE) }
-            MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
-                .formatMeasures(*parts.map { Measure(it.first, it.second) }.toTypedArray())
-        }
-        "area" -> {
-            // Whole square meters, as in iOS.
-            val number = android.icu.text.NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 0 }
-            MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT, number)
-                .format(Measure(statistic.value / 10_000, MeasureUnit.SQUARE_METER))
-        }
-        else -> NumberFormat.getNumberInstance().format(statistic.value)
     }
 }
 

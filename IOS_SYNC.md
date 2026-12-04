@@ -2,7 +2,7 @@
 
 ## Status
 
-Synced up to iOS commit: `b23536e` (version 0.90, build 87) – applies to all rows with status "done" below.
+Synced up to iOS commit: `25516ba` (version 0.91, build 91) – applies to all rows with status "done" below.
 All iOS files are ported.
 
 ## Progress of the Initial Port
@@ -26,6 +26,8 @@ All iOS files are ported.
 | Reinigung/HomeView.swift | reinigung/HomeView.kt | done |
 | Reinigung/ConsumableViews.swift | reinigung/ConsumableViews.kt | done |
 | Reinigung/NotificationsView.swift | reinigung/NotificationsView.kt | done |
+| Reinigung/ManualControlSession.swift | reinigung/ManualControlSession.kt | done |
+| Reinigung/ManualControlView.swift | reinigung/ManualControlView.kt | done |
 | Reinigung/CleaningConfigurationView.swift | reinigung/CleaningConfigurationView.kt | done (SelectionRow lives in routinen/TimerDetailView.kt) |
 | Localizable.xcstrings | res/values*/strings.xml (via tools/sync_strings.py) | ongoing, only texts in use |
 | Karte/ValetudoMapModels.swift | karte/ValetudoMapModels.kt | done |
@@ -168,6 +170,13 @@ All iOS files are ported.
   circle as in iOS, but only up to 9 (Material Symbols counter_1…9), above that as text.
 - Do Not Disturb: start and end via the Material time picker in a dialog (iOS: DatePicker in the row).
 - Event timestamps are read with `Instant.parse`, which also understands fractional seconds.
+- Options: the favorite hint keeps the long-press wording (`robot_options_favoriteHint_android`), because
+  Android has no swipe action for favorites.
+- Manual control: control is stopped on ON_STOP (iOS: scene phase background) and when the screen leaves
+  the composition (back, tab change); the session owns its coroutine scope so the final stop is still sent.
+  Haptics via `HapticFeedbackType` (edge: GestureThresholdActivate, pad: VirtualKey); TalkBack offers the
+  directions as custom actions (joystick) and click actions (pad), each a 600 ms impulse as in iOS.
+- Current statistics are announced by TalkBack as one row ("title, value list").
 
 ## Sync Procedure
 
