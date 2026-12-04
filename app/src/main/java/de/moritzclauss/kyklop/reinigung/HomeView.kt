@@ -72,6 +72,7 @@ sealed interface CleaningRoute : NavKey {
     @Serializable data object Station : CleaningRoute
     @Serializable data object Area : CleaningRoute
     @Serializable data object Notifications : CleaningRoute
+    @Serializable data class ManualControl(val kind: ManualControlSession.Kind) : CleaningRoute
 }
 
 /**
@@ -95,6 +96,7 @@ fun HomeView(connection: RobotConnection) {
             entry<CleaningRoute.Area> { HomeRoomSelectionView(connection, back) }
             // A sheet in iOS; a separate screen with a back arrow on Android.
             entry<CleaningRoute.Notifications> { NotificationsView(connection, back) }
+            entry<CleaningRoute.ManualControl> { ManualControlView(connection, it.kind, back) }
         },
     )
 }

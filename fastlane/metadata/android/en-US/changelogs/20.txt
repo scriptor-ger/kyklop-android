@@ -1,0 +1,4 @@
+- Manual control: drive the robot with a joystick or direction pad next to the live map (robot overview).
+- Pending map changes can be accepted or discarded right in the notifications.
+- The robot overview shows the time and area of the current or last cleanup.
+- New dock options: mop drying time and auto-empty duration.

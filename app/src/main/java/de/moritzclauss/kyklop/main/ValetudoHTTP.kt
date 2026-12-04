@@ -106,8 +106,9 @@ object ValetudoHTTP {
         method: String,
         body: Body,
         configuration: RobotConfiguration,
+        timeout: Duration = defaultTimeout,
     ) {
-        send(request(path, configuration, method, json.encodeToString(body)))
+        send(request(path, configuration, method, json.encodeToString(body)), timeout)
     }
 
     /** Sends the request; a GET is retried once after a brief connection drop. */

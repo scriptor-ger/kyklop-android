@@ -76,7 +76,7 @@ private fun LazyListScope.quirkSection(title: Int, quirks: List<RobotQuirk>, con
             QuirkRow(connection, quirk, onLongClick, showsFavoriteBadge = isFavorite)
         }
     }
-    item { SectionFooter(stringResource(R.string.robot_options_favoriteHint)) }
+    item { SectionFooter(stringResource(R.string.robot_options_favoriteHint_android)) }
 }
 
 /** A single quirk: trigger, switch or picker, depending on the values Valetudo offers. */

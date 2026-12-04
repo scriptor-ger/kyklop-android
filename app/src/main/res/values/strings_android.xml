@@ -22,4 +22,6 @@
     <string name="legal_privacy_backup_title_android">Backup via Google</string>
     <string name="legal_privacy_backup_text_android">You can back up this app with your device\'s backup to your Google account. The backup then contains the address, user name and your settings; whether apps are backed up is up to you in your device\'s backup settings. The password is never part of the backup and isn\'t transferred when you move to a new device either; there you enter it again. Google\'s privacy policy applies to the backup.</string>
     <string name="legal_privacy_backup_link_android">Google Privacy Policy</string>
+    <!-- Favorites: Android offers them through the long-press menu only; iOS also has a swipe action. -->
+    <string name="robot_options_favoriteHint_android">Touch and hold an option to add it as a favorite.</string>
 </resources>

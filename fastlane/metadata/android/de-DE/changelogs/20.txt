@@ -1,0 +1,4 @@
+- Manuelle Steuerung: den Roboter per Joystick oder Steuerkreuz neben der Live-Karte fahren (Roboterübersicht).
+- Ausstehende Kartenänderungen lassen sich direkt in den Mitteilungen übernehmen oder verwerfen.
+- Die Roboterübersicht zeigt Dauer und Fläche der laufenden oder letzten Reinigung.
+- Neue Stationsoptionen: Trocknungsdauer der Mopps und Dauer des Absaugens.
