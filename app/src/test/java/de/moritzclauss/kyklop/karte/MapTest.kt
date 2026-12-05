@@ -82,6 +82,67 @@ class MapTest {
         assertEquals(listOf("1", "3"), MapScene.build(map.hidingSegments(setOf("2")))!!.segments.map { it.id })
     }
 
+    /**
+     * Two rooms side by side: a visible one at x 0–9 and a hidden one at x 12–21, separated by a wall two
+     * pixels thick and enclosed by an outer wall.
+     */
+    private fun twoRoomMap(nonce: String? = "n1"): ValetudoMap {
+        fun rows(fromX: Int, length: Int) = (0 until 10).flatMap { listOf(fromX, it, length) }.toIntArray()
+        val walls = listOf(-1, -1, 24, -1, 10, 24) + (0 until 10).flatMap { listOf(-1, it, 1, 10, it, 2, 22, it, 1) }
+        return ValetudoMap(
+            size = MapCoordinate(5000.0, 5000.0),
+            pixelSize = 5.0,
+            layers = listOf(
+                MapLayer("segment", rows(0, 10), MapLayerMetadata("1", "Visible", null, null)),
+                MapLayer("segment", rows(12, 10), MapLayerMetadata("2", "Hidden", null, null)),
+                MapLayer("wall", walls.toIntArray(), MapLayerMetadata.empty),
+            ),
+            entities = emptyList(),
+            metaData = MapMetadata(nonce, null, null),
+        )
+    }
+
+    /** Wall pixels of a map as (x, y) pairs. */
+    private fun wallPixels(map: ValetudoMap): Set<Pair<Int, Int>> {
+        val pixels = map.layers.first { it.type == "wall" }.compressedPixels
+        return (pixels.indices step 3).flatMap { index ->
+            (0 until pixels[index + 2]).map { pixels[index] + it to pixels[index + 1] }
+        }.toSet()
+    }
+
+    @Test
+    fun hidingSegmentsRemovesWallsThatOnlyBorderHiddenRooms() {
+        val walls = wallPixels(twoRoomMap().hidingSegments(setOf("2")))
+        // The shared wall and the walls around the visible room stay.
+        assertTrue((0 until 10).all { (10 to it) in walls && (11 to it) in walls && (-1 to it) in walls })
+        // The outer wall of the hidden room is gone, beyond the reach of the visible room.
+        assertTrue((0 until 10).none { (22 to it) in walls })
+        assertTrue((13..22).none { (it to -1) in walls || (it to 10) in walls })
+        assertTrue((9..12).all { (it to -1) in walls && (it to 10) in walls })
+    }
+
+    @Test
+    fun hiddenRoomsNoLongerCountForTheMapBounds() {
+        val full = MapScene.build(twoRoomMap())!!.bounds
+        val visible = MapScene.build(twoRoomMap().hidingSegments(setOf("2")))!!.bounds
+        assertEquals(23f, full.right)
+        assertEquals(13f, visible.right)
+        assertEquals(full.top, visible.top)
+    }
+
+    @Test
+    fun hidingUnknownSegmentsKeepsTheMap() {
+        val map = twoRoomMap()
+        assertTrue(map.hidingSegments(setOf("9")) === map)
+        assertTrue(map.hidingSegments(emptySet()) === map)
+    }
+
+    @Test
+    fun hidingSegmentsChangesTheSceneIdentity() {
+        assertEquals("n1-hidden-2", twoRoomMap().hidingSegments(setOf("2")).metaData.nonce)
+        assertNull(twoRoomMap(nonce = null).hidingSegments(setOf("2")).metaData.nonce)
+    }
+
     @Test
     fun cameraConvertsBothWays() {
         val size = Size(400f, 800f)

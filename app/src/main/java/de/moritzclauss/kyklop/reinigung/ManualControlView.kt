@@ -141,7 +141,7 @@ private fun ManualControlMap(connection: RobotConnection, store: ValetudoMapStor
         val errorMessage = store.errorMessage
         when {
             map != null -> MapSceneView(
-                map = map.hidingSegments(connection.hiddenSegmentIDs),
+                map = remember(map, connection.hiddenSegmentIDs) { map.hidingSegments(connection.hiddenSegmentIDs) },
                 segmentSymbols = connection.segmentSymbols,
             )
             store.isLoading -> Column(

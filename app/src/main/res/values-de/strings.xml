@@ -58,10 +58,7 @@
     <string name="dock_dryMop">Mopp trocknen</string>
     <string name="dock_dryMop_stop">Trocknen stoppen</string>
     <string name="dock_empty">Staubbehälter entleeren</string>
-    <string name="dock_status_cleaning">Mopp wird gewaschen</string>
-    <string name="dock_status_drying">Mopp wird getrocknet</string>
     <string name="dock_status_error">Stationsfehler</string>
-    <string name="dock_status_idle">Bereit</string>
     <string name="dock_status_paused">Stationsvorgang pausiert</string>
     <string name="dock_title">Station</string>
     <string name="dock_washMop">Mopp waschen</string>

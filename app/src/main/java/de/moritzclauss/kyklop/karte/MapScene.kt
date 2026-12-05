@@ -257,7 +257,7 @@ class MapScene private constructor(
          * Largest magnitude for coordinates and run lengths. Real maps stay far below it; the limit keeps all
          * subsequent arithmetic free of overflows.
          */
-        private const val MAX_PIXEL_VALUE = 1_000_000
+        internal const val MAX_PIXEL_VALUE = 1_000_000
 
         /** Center of mass of a room in map pixels, without building the whole scene. */
         fun segmentCentroid(id: String, map: ValetudoMap): Offset? {
@@ -271,7 +271,7 @@ class MapScene private constructor(
          * Yields the valid runs from `compressedPixels` as (x, y, length). Implausible values from a faulty
          * or manipulated robot are skipped.
          */
-        private inline fun forEachRun(pixels: IntArray, body: (startX: Int, y: Int, runLength: Int) -> Unit) {
+        internal inline fun forEachRun(pixels: IntArray, body: (startX: Int, y: Int, runLength: Int) -> Unit) {
             var index = 0
             while (index + 2 < pixels.size) {
                 val startX = pixels[index]

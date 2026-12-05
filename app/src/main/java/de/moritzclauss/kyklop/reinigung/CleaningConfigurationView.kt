@@ -157,7 +157,7 @@ internal fun SelectionContent(connection: RobotConnection, store: ValetudoMapSto
         ) {
             when {
                 map != null -> {
-                    val visibleMap = map.hidingSegments(connection.hiddenSegmentIDs)
+                    val visibleMap = remember(map, connection.hiddenSegmentIDs) { map.hidingSegments(connection.hiddenSegmentIDs) }
                     val visibleRooms = rooms(visibleMap) { resources.getString(R.string.rooms_unnamed, it) }
                     MapWithPanel(
                         header = if (availableModes.size > 1) ({ ModePicker(connection, availableModes) }) else null,

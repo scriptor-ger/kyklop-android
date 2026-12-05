@@ -33,7 +33,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -53,12 +52,9 @@ import de.moritzclauss.kyklop.main.RobotConnection
 import de.moritzclauss.kyklop.main.RobotDefaultsKey
 import de.moritzclauss.kyklop.main.RobotSwitcherMenu
 import de.moritzclauss.kyklop.main.SectionHeader
-import de.moritzclauss.kyklop.main.CompactActionButton
 import de.moritzclauss.kyklop.main.isAccessibilityFontScale
 import de.moritzclauss.kyklop.main.readableWidth
 import de.moritzclauss.kyklop.main.rememberStoredIDSet
-import de.moritzclauss.kyklop.main.stationStatusImage
-import de.moritzclauss.kyklop.main.stationStatusTitle
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -159,7 +155,6 @@ private fun HomeScreen(connection: RobotConnection, navigate: (CleaningRoute) ->
                     item { CleaningOptions(connection) }
                     item { AreaRow(connection) { navigate(CleaningRoute.Area) } }
                     item { CleaningActions(connection) }
-                    item { ContextualStationStatus(connection) }
                 }
             }
         }
@@ -321,38 +316,4 @@ private fun androidx.compose.foundation.layout.RowScope.ActionButton(
     ) {
         Icon(painterResource(icon), contentDescription = null)
     }
-}
-
-/**
- * Dock section shown while the dock itself is busy and the robot is not; offers a stop action for mop washing
- * and drying.
- */
-@Composable
-private fun ContextualStationStatus(connection: RobotConnection) {
-    val dockStatus = connection.snapshot?.dockStatus?.lowercase() ?: "idle"
-    val shows = !connection.isRobotOperationActive && dockStatus in listOf("cleaning", "drying", "emptying", "pause", "error")
-    if (!shows) return
-    val resources = LocalResources.current
-    SectionHeader(stringResource(R.string.dock_title))
-    OptionRow(
-        title = stationStatusTitle(resources, dockStatus),
-        icon = stationStatusImage(dockStatus),
-        trailing = {
-            val capability = when (dockStatus) {
-                "cleaning" -> "MopDockCleanManualTriggerCapability"
-                "drying" -> "MopDockDryManualTriggerCapability"
-                else -> null
-            }
-            if (capability != null && capability in connection.controls.capabilities) {
-                CompactActionButton(
-                    icon = R.drawable.ic_stop_fill1,
-                    contentDescription = stringResource(R.string.cleaning_stop),
-                    enabled = !connection.isSendingCommand,
-                ) {
-                    connection.perform("stop", capability)
-                    connection.commandErrorMessage == null
-                }
-            }
-        },
-    )
 }
