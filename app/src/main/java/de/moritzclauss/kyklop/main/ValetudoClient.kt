@@ -415,7 +415,10 @@ private fun decodeEvents(text: String): List<RobotEvent> {
 val Throwable.isValetudoConnectionFailure: Boolean
     get() = this is UnknownHostException || this is SocketException || this is InterruptedIOException
 
-/** Text for errors in the interface; network problems appear as a hint about the home network. */
+/**
+ * Text for errors in the interface. For network problems the app cannot tell whether the device is outside the
+ * home network or the robot itself is unreachable, so the hint names both.
+ */
 val Throwable.valetudoDisplayDescription: UiText
     get() = when {
         this is ValetudoConnectionError -> text
