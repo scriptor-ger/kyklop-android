@@ -69,7 +69,7 @@
     <string name="duration_oneHour">1 hour</string>
     <string name="error_commandFailed_title">Command Failed</string>
     <string name="error_connection_authentication">The username or password is incorrect.</string>
-    <string name="error_connection_homeNetwork">A connection to your home network could not be established.</string>
+    <string name="error_connection_homeNetwork">The robot can\'t be reached. Make sure you\'re connected to your home network and the robot is turned on.</string>
     <string name="error_connection_httpStatus" tools:ignore="PluralsCandidate">The robot responded with HTTP status %1$d.</string>
     <string name="error_connection_invalidAddress">The address is invalid.</string>
     <string name="error_connection_invalidResponse">The robot returned an invalid response.</string>

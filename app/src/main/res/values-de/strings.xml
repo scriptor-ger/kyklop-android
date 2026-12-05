@@ -69,7 +69,7 @@
     <string name="duration_oneHour">1 Stunde</string>
     <string name="error_commandFailed_title">Befehl fehlgeschlagen</string>
     <string name="error_connection_authentication">Benutzername oder Passwort ist falsch.</string>
-    <string name="error_connection_homeNetwork">Es konnte keine Verbindung zum Heimnetzwerk hergestellt werden.</string>
+    <string name="error_connection_homeNetwork">Der Roboter ist nicht erreichbar. Prüfe, ob du mit deinem Heimnetzwerk verbunden und der Roboter eingeschaltet ist.</string>
     <string name="error_connection_httpStatus" tools:ignore="PluralsCandidate">Der Roboter hat mit dem HTTP-Status %1$d geantwortet.</string>
     <string name="error_connection_invalidAddress">Die Adresse ist ungültig.</string>
     <string name="error_connection_invalidResponse">Der Roboter hat eine ungültige Antwort zurückgegeben.</string>
