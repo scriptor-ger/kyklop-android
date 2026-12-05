@@ -177,6 +177,10 @@ All iOS files are ported.
   Haptics via `HapticFeedbackType` (edge: GestureThresholdActivate, pad: VirtualKey); TalkBack offers the
   directions as custom actions (joystick) and click actions (pad), each a 600 ms impulse as in iOS.
 - Current statistics are announced by TalkBack as one row ("title, value list").
+- Hidden rooms: the filtered map is kept per map with `remember` at the call sites (iOS: a cache for the
+  last map inside `hidingSegments`).
+- Options without a connection: the message is a compact list row below the links (iOS: the
+  ContentUnavailableView as the last section).
 
 ## Sync Procedure
 

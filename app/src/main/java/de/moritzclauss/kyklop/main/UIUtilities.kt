@@ -437,28 +437,6 @@ fun presetDisplayText(resources: Resources, value: String, @DrawableRes icon: In
     return ValetudoDisplayText.text(resources, value, category)
 }
 
-/** Title for a Valetudo dock status. */
-fun stationStatusTitle(resources: Resources, status: String): String = when (status.lowercase()) {
-    "cleaning" -> resources.getString(R.string.dock_status_cleaning)
-    "drying" -> resources.getString(R.string.dock_status_drying)
-    "emptying" -> resources.getString(R.string.home_status_emptying)
-    "pause" -> resources.getString(R.string.dock_status_paused)
-    "error" -> resources.getString(R.string.dock_status_error)
-    "idle" -> resources.getString(R.string.dock_status_idle)
-    else -> ValetudoDisplayText.text(resources, status, ValetudoValueCategory.DockStatus)
-}
-
-/** Symbol for a Valetudo dock status. */
-@DrawableRes
-fun stationStatusImage(status: String): Int = when (status.lowercase()) {
-    "cleaning" -> R.drawable.ic_water_drop_fill1
-    "drying" -> R.drawable.ic_heat
-    "emptying" -> R.drawable.ic_delete_sweep
-    "pause" -> R.drawable.ic_pause_circle_fill1
-    "error" -> R.drawable.ic_warning_fill1
-    else -> R.drawable.ic_home_fill1
-}
-
 /**
  * Remaining consumable time as hours, or days and hours above 24 hours. Valetudo reports the value in the
  * given unit; unknown units are treated as hours.

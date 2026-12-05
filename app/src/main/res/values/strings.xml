@@ -58,10 +58,7 @@
     <string name="dock_dryMop">Dry Mop</string>
     <string name="dock_dryMop_stop">Stop Drying Mop</string>
     <string name="dock_empty">Empty</string>
-    <string name="dock_status_cleaning">Washing Mop</string>
-    <string name="dock_status_drying">Drying Mop</string>
     <string name="dock_status_error">Dock Error</string>
-    <string name="dock_status_idle">Ready</string>
     <string name="dock_status_paused">Dock Operation Paused</string>
     <string name="dock_title">Dock</string>
     <string name="dock_washMop">Wash Mop</string>

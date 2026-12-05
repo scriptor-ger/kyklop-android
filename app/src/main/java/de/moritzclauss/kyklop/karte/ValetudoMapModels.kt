@@ -28,14 +28,24 @@ data class ValetudoMap(
     val entities: List<MapEntity>,
     val metaData: MapMetadata,
 ) {
-    /** Copy of the map without the segment layers of the given segment IDs. */
+    /**
+     * Copy of the map in which the given rooms do not exist: their segment layers are removed, and so are wall
+     * pixels that border only these rooms. Walls shared with a visible room or with floor stay. Because the
+     * scene bounds are derived from the remaining pixels, hidden rooms at the edge no longer count when the
+     * map is fitted and centered. Callers keep the result with `remember`, since it is computed per map.
+     */
     fun hidingSegments(segmentIDs: Set<String>): ValetudoMap {
         if (segmentIDs.isEmpty()) return this
+        fun isHidden(layer: MapLayer) = layer.type == "segment" && layer.metaData.segmentId in segmentIDs
+        val hiddenLayers = layers.filter(::isHidden)
+        if (hiddenLayers.isEmpty()) return this
+        val remainingLayers = layers.filterNot(::isHidden)
+        val walls = HiddenRoomWalls(hiddenLayers, remainingLayers.filter { it.type != "wall" })
         return copy(
-            layers = layers.filter { layer ->
-                val segmentID = layer.metaData.segmentId
-                layer.type != "segment" || segmentID == null || segmentID !in segmentIDs
-            },
+            layers = remainingLayers.map { if (it.type == "wall") walls.removingHiddenRoomWalls(it) else it },
+            // The nonce identifies the scene; without this suffix, changing the hidden rooms would keep showing
+            // the previously built scene.
+            metaData = metaData.copy(nonce = metaData.nonce?.let { "$it-hidden-${segmentIDs.sorted().joinToString(",")}" }),
         )
     }
 
@@ -63,6 +73,118 @@ data class MapMetadata(val nonce: String?, val mapId: String?, val version: Int?
         val empty = MapMetadata(null, null, null)
 
         fun from(values: JsonObject) = MapMetadata(values.string("nonce"), values.string("mapId"), values.int("version"))
+    }
+}
+
+/**
+ * Finds the wall pixels that border only hidden rooms. A wall pixel counts as bordering an area if that area
+ * lies within [REACH] pixels; this also covers walls that are several pixels thick or separated from the floor
+ * by a small gap. Only the surroundings of the hidden rooms are examined, since walls farther away cannot
+ * border them.
+ */
+internal class HiddenRoomWalls(hiddenLayers: List<MapLayer>, visibleLayers: List<MapLayer>) {
+    private val originX: Int
+    private val originY: Int
+    private val width: Int
+    private val height: Int
+    /** Pixels within [REACH] of a hidden room, or `null` if there is nothing to remove. */
+    private val nearHidden: BooleanArray?
+    private val nearVisible: BooleanArray
+
+    init {
+        var minX = Int.MAX_VALUE
+        var minY = Int.MAX_VALUE
+        var maxX = Int.MIN_VALUE
+        var maxY = Int.MIN_VALUE
+        for (layer in hiddenLayers) {
+            MapScene.forEachRun(layer.compressedPixels) { startX, y, runLength ->
+                minX = minOf(minX, startX)
+                maxX = maxOf(maxX, startX + runLength - 1)
+                minY = minOf(minY, y)
+                maxY = maxOf(maxY, y)
+            }
+        }
+        // Walls within reach of a hidden room are candidates; visible areas within reach of a candidate decide
+        // whether it stays, hence twice the reach.
+        val margin = 2 * REACH
+        val isEmpty = minX == Int.MAX_VALUE
+        originX = if (isEmpty) 0 else minX - margin
+        originY = if (isEmpty) 0 else minY - margin
+        width = if (isEmpty) 0 else maxX - minX + 1 + 2 * margin
+        height = if (isEmpty) 0 else maxY - minY + 1 + 2 * margin
+        if (width <= 0 || height <= 0 || width.toLong() * height > 16_000_000) {
+            nearHidden = null
+            nearVisible = BooleanArray(0)
+        } else {
+            val hidden = BooleanArray(width * height)
+            val visible = BooleanArray(width * height)
+            hiddenLayers.forEach { mark(it, hidden) }
+            visibleLayers.forEach { mark(it, visible) }
+            nearHidden = dilated(hidden)
+            nearVisible = dilated(visible)
+        }
+    }
+
+    /** The wall layer without the pixels that border only hidden rooms. */
+    fun removingHiddenRoomWalls(layer: MapLayer): MapLayer {
+        val nearHidden = nearHidden ?: return layer
+        val pixels = ArrayList<Int>(layer.compressedPixels.size)
+        MapScene.forEachRun(layer.compressedPixels) { startX, y, runLength ->
+            // Coordinates can be negative, so an open run is tracked as nullable.
+            var runStart: Int? = null
+            for (x in startX until startX + runLength) {
+                val localX = x - originX
+                val localY = y - originY
+                val isInside = localX in 0 until width && localY in 0 until height
+                val removes = isInside && nearHidden[localY * width + localX] && !nearVisible[localY * width + localX]
+                if (removes) {
+                    runStart?.let { start -> pixels += listOf(start, y, x - start) }
+                    runStart = null
+                } else if (runStart == null) {
+                    runStart = x
+                }
+            }
+            runStart?.let { start -> pixels += listOf(start, y, startX + runLength - start) }
+        }
+        return MapLayer(layer.type, pixels.toIntArray(), layer.metaData)
+    }
+
+    private fun mark(layer: MapLayer, mask: BooleanArray) {
+        MapScene.forEachRun(layer.compressedPixels) { startX, y, runLength ->
+            val localY = y - originY
+            if (localY !in 0 until height) return@forEachRun
+            val from = maxOf(startX - originX, 0)
+            val to = minOf(startX + runLength - originX, width)
+            for (localX in from until to) mask[localY * width + localX] = true
+        }
+    }
+
+    /**
+     * Grows the marked pixels by [REACH] in every direction (a square neighborhood): first along the rows, then
+     * along the columns, with a sliding count per pass.
+     */
+    private fun dilated(mask: BooleanArray): BooleanArray {
+        fun pass(source: BooleanArray, lines: Int, length: Int, index: (line: Int, position: Int) -> Int): BooleanArray {
+            val result = BooleanArray(source.size)
+            for (line in 0 until lines) {
+                var count = 0
+                for (position in 0 until minOf(REACH, length)) if (source[index(line, position)]) count++
+                for (position in 0 until length) {
+                    val entering = position + REACH
+                    if (entering < length && source[index(line, entering)]) count++
+                    val leaving = position - REACH - 1
+                    if (leaving >= 0 && source[index(line, leaving)]) count--
+                    result[index(line, position)] = count > 0
+                }
+            }
+            return result
+        }
+        val rows = pass(mask, height, width) { row, column -> row * width + column }
+        return pass(rows, width, height) { column, row -> row * width + column }
+    }
+
+    private companion object {
+        const val REACH = 3
     }
 }
 

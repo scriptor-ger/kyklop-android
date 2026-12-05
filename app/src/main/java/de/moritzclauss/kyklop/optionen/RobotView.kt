@@ -138,10 +138,6 @@ private fun OptionsHome(connection: RobotConnection, navigate: (OptionsRoute) ->
             },
             modifier = Modifier.padding(padding),
         ) {
-            // Without a connection, Robot Info stays reachable so "Remove Robot" remains possible.
-            connection.errorMessage?.let { message ->
-                item { ConnectionUnavailableView(message, fullScreen = false) { connection.refresh() } }
-            }
             if (isConnected && (favoriteQuirks.isNotEmpty() || favoriteOptions.isNotEmpty())) {
                 item { SectionHeader(stringResource(R.string.robot_favorites_section)) }
                 favoriteOptions.forEach { option ->
@@ -201,6 +197,11 @@ private fun OptionsHome(connection: RobotConnection, navigate: (OptionsRoute) ->
             }
             item {
                 OptionRow(stringResource(R.string.legal_licenses_title), R.drawable.ic_verified_fill1, onClick = { navigate(OptionsRoute.Licenses) }, navigates = true)
+            }
+            // Without a connection, the links above stay usable so "Remove Robot" and the legal information
+            // remain reachable. The message follows them in the same list instead of covering them.
+            connection.errorMessage?.let { message ->
+                item { ConnectionUnavailableView(message, fullScreen = false) { connection.refresh() } }
             }
         }
     }
