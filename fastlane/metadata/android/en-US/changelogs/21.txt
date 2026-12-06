@@ -1,0 +1,4 @@
+- Hidden rooms no longer affect how the map is centered, and walls that only border them are hidden too.
+- The cleaning screen no longer shows a separate dock section; the dock state is shown in the robot card.
+- Clearer message when the robot can't be reached.
+- Options without a connection: the message now appears below the links.
