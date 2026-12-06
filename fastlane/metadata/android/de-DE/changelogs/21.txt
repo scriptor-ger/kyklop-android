@@ -1,0 +1,4 @@
+- Ausgeblendete Räume beeinflussen die Zentrierung der Karte nicht mehr, und Wände, die nur an sie grenzen, werden mit ausgeblendet.
+- Die Reinigungsansicht zeigt keinen eigenen Stationsabschnitt mehr; den Stationszustand zeigt die Roboterkarte.
+- Klarere Meldung, wenn der Roboter nicht erreichbar ist.
+- Optionen ohne Verbindung: Die Meldung steht jetzt unter den Links.
