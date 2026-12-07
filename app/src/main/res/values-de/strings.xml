@@ -349,7 +349,7 @@
     <string name="quirks_title">Sonderfunktionen</string>
     <string name="robotInfo_about">Roboter-Info</string>
     <string name="robotInfo_automaticUpdateCheck">Automatische Update-Suche</string>
-    <string name="robotInfo_automaticUpdateCheck_footer">Wenn die App automatisch nach Updates sucht, fragt dein Roboter einmal im Monat beim GitHub-Server von Valetudo nach, ob es Updates gibt.</string>
+    <string name="robotInfo_automaticUpdateCheck_footer">Wenn die App automatisch nach Updates sucht, fragt dein Roboter frühestens sieben Tage nach der letzten Update-Suche beim GitHub-Server von Valetudo nach, ob es Updates gibt. Nach einer Aktualisierung der Software wird direkt erneut nach einem Update gesucht.</string>
     <string name="robotInfo_connection_remove">Roboter entfernen</string>
     <string name="robotInfo_connection_remove_confirmation_message">Adresse, Anmeldedaten und Einstellungen dieses Roboters werden aus der App entfernt.</string>
     <string name="robotInfo_connection_remove_confirmation_title">Roboter entfernen?</string>
@@ -522,7 +522,7 @@
     <string name="updater_changelog_title">Änderungsprotokoll</string>
     <string name="updater_changelog_warning">Jedes Update kann zu Problemen führen. Stelle sicher, dass du das Änderungsprotokoll gelesen hast, um über mögliche Probleme und Fehler informiert zu sein.</string>
     <string name="updater_check_action">Nach Updates suchen</string>
-    <string name="updater_currentVersion">Aktuelle Version</string>
+    <string name="updater_currentVersion">Aktuell installiert</string>
     <string name="updater_error_checkFailed">Die Suche nach Updates ist fehlgeschlagen.</string>
     <string name="updater_error_checkTimeout">Die Suche nach Updates hat zu lange gedauert.</string>
     <string name="updater_error_disabled">Der Updater ist auf dem Roboter deaktiviert.</string>
@@ -534,7 +534,7 @@
     <string name="updater_install_confirmation_title">Auf Version %1$s aktualisieren?</string>
     <string name="updater_install_confirmation_titleWithoutVersion">Update installieren?</string>
     <string name="updater_install_waiting">Das Update wird durchgeführt. Bitte schließe diese Ansicht und warte, bis dein Roboter neu gestartet ist. Während des Updates kann die App veraltete Informationen anzeigen.</string>
-    <string name="updater_nextVersion">Nächster Update-Schritt</string>
+    <string name="updater_nextVersion">Neu</string>
     <string name="updater_noneKnown_message">Kein Update bekannt.</string>
     <string name="updater_title">Valetudo-Update</string>
     <string name="updater_versions_footer">Wenn du nach Updates suchst, fragt dein Roboter beim GitHub-Server von Valetudo nach, ob es Updates gibt. Der Roboter muss dafür in der Station stehen.</string>

@@ -838,7 +838,7 @@ class RobotConnection(
 
     private var automaticUpdateCheckState by mutableStateOf(defaults.bool(RobotDefaultsKey.AutomaticUpdateCheck.key(robotID)))
     /**
-     * Allows the monthly update check via the robot. Off by default so the app never triggers a request that
+     * Allows the automatic update check via the robot. Off by default so the app never triggers a request that
      * the robot forwards to GitHub without consent.
      */
     var isAutomaticUpdateCheckEnabled: Boolean
@@ -1114,17 +1114,27 @@ class RobotConnection(
         refreshEvents()
     }
 
-    /** Automatic update check, at most once a month and only if enabled for this robot. */
+    /**
+     * Automatic update check, at most every seven days (after a failure once a day) and only if enabled for this
+     * robot.
+     */
     suspend fun checkForValetudoUpdateIfNeeded() {
         if (!isAutomaticUpdateCheckEnabled) return
         // Valetudo only checks while the robot is docked; otherwise the attempt follows on a later refresh.
         if (!isDocked) return
-        val lastCheck = defaults.long(RobotDefaultsKey.LastUpdateCheck.key(robotID))
-        if (lastCheck != null) {
-            val nextCheck = ZonedDateTime.ofInstant(Instant.ofEpochMilli(lastCheck), ZoneId.systemDefault()).plusMonths(1)
-            if (nextCheck.toInstant().isAfter(Instant.now())) return
+        fun isWithin(key: RobotDefaultsKey, days: Long): Boolean {
+            val time = defaults.long(key.key(robotID)) ?: return false
+            val next = ZonedDateTime.ofInstant(Instant.ofEpochMilli(time), ZoneId.systemDefault()).plusDays(days)
+            return next.toInstant().isAfter(Instant.now())
         }
+        if (isWithin(RobotDefaultsKey.LastUpdateCheck, days = 7)) return
+        // A failed attempt is only repeated after a day, so that e.g. a disabled updater is not asked again on
+        // every refresh.
+        if (isWithin(RobotDefaultsKey.FailedUpdateCheck, days = 1)) return
         checkForValetudoUpdate()
+        if (updaterErrorMessage != null) {
+            defaults.setLong(RobotDefaultsKey.FailedUpdateCheck.key(robotID), System.currentTimeMillis())
+        }
         // The automatic check runs in the background; its error should not show up later as a dialog in the
         // update view.
         updaterErrorMessage = null
@@ -1148,6 +1158,7 @@ class RobotConnection(
             defaults.setString(RobotDefaultsKey.NextValetudoVersion.key(robotID), nextValetudoVersion)
             defaults.setString(RobotDefaultsKey.NextValetudoChangelog.key(robotID), nextValetudoChangelog)
             defaults.setLong(RobotDefaultsKey.LastUpdateCheck.key(robotID), System.currentTimeMillis())
+            defaults.remove(RobotDefaultsKey.FailedUpdateCheck.key(robotID))
         } catch (error: CancellationException) {
             throw error
         } catch (error: ValetudoUpdaterCheckException) {
