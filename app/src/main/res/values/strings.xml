@@ -349,7 +349,7 @@
     <string name="quirks_title">Quirks</string>
     <string name="robotInfo_about">Robot Info</string>
     <string name="robotInfo_automaticUpdateCheck">Automatic Update Check</string>
-    <string name="robotInfo_automaticUpdateCheck_footer">If the app checks for updates automatically, your robot asks Valetudo\'s GitHub server once a month whether updates are available.</string>
+    <string name="robotInfo_automaticUpdateCheck_footer">If the app checks for updates automatically, your robot asks Valetudo\'s GitHub server whether updates are available, at the earliest seven days after the last update check. After a software update, the app checks for an update again right away.</string>
     <string name="robotInfo_connection_remove">Remove Robot</string>
     <string name="robotInfo_connection_remove_confirmation_message">The robot\'s address, sign-in data and settings will be removed from this app.</string>
     <string name="robotInfo_connection_remove_confirmation_title">Remove Robot?</string>
@@ -522,7 +522,7 @@
     <string name="updater_changelog_title">Changelog</string>
     <string name="updater_changelog_warning">Each update can require troubleshooting. Make sure that you\'ve read the changelog to be aware of possible breaking changes.</string>
     <string name="updater_check_action">Check for Updates</string>
-    <string name="updater_currentVersion">Current Version</string>
+    <string name="updater_currentVersion">Currently Installed</string>
     <string name="updater_error_checkFailed">The update check failed.</string>
     <string name="updater_error_checkTimeout">The update check took too long.</string>
     <string name="updater_error_disabled">The updater is disabled on the robot.</string>
@@ -534,7 +534,7 @@
     <string name="updater_install_confirmation_title">Update to Version %1$s?</string>
     <string name="updater_install_confirmation_titleWithoutVersion">Install Update?</string>
     <string name="updater_install_waiting">The update is being performed. Please close this view and wait until your robot has restarted. During the update, the app may display outdated information.</string>
-    <string name="updater_nextVersion">Next Update Step</string>
+    <string name="updater_nextVersion">New</string>
     <string name="updater_noneKnown_message">No update is known.</string>
     <string name="updater_title">Valetudo Update</string>
     <string name="updater_versions_footer">When you check for updates, your robot asks Valetudo\'s GitHub server whether updates are available. The robot must be in its dock.</string>

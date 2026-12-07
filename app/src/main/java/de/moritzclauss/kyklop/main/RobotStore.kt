@@ -68,6 +68,7 @@ enum class RobotDefaultsKey(val rawValue: String) {
     NextValetudoVersion("nextValetudoVersion"),
     NextValetudoChangelog("nextValetudoChangelog"),
     LastUpdateCheck("lastValetudoUpdateCheck"),
+    FailedUpdateCheck("failedValetudoUpdateCheck"),
     AutomaticUpdateCheck("automaticValetudoUpdateCheck"),
     UpdateRestartPending("valetudoUpdateRestartPending"),
     UpdateStartingVersion("valetudoUpdateStartingVersion"),
