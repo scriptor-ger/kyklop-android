@@ -1,0 +1,1 @@
+- Die automatische Suche nach Valetudo-Updates läuft wöchentlich statt monatlich, und die Update-Ansicht hat klarere Bezeichnungen.
