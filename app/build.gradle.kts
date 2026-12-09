@@ -25,7 +25,7 @@ android {
         // User-visible version matching MARKETING_VERSION of the iOS app, so the same feature set carries the
         // same number. Android-only releases of the same iOS version get an additional digit (0.78.1), see
         // IOS_SYNC.md.
-        versionName = "0.92"
+        versionName = "0.93"
 
         // Legal notice: builds with this application ID (official releases, F-Droid) open the legal notice on
         // the website, so no provider details are part of the source code. Builds with a different
