@@ -1,0 +1,1 @@
+- Consumables show a description of the part and where it is usually located in the detail view.

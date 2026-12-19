@@ -1,0 +1,1 @@
+- Verschleißteile zeigen in der Detailansicht eine Beschreibung des Bauteils und wo es sich üblicherweise befindet.
