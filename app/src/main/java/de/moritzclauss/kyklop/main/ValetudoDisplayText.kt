@@ -119,6 +119,26 @@ object ValetudoDisplayText {
         return resources.getString(R.string.valetudo_consumable_typeAndSubtype, typeText, subtypeText)
     }
 
+    /**
+     * General explanation of a consumable and where it is typically found on the robot or dock; `null` for
+     * types without a description.
+     */
+    fun consumableDescription(resources: Resources, type: String, subtype: String?): String? {
+        val normalizedType = normalized(type)
+        val normalizedSubtype = subtype?.let(::normalized)
+        val id = when {
+            normalizedType == "brush" && normalizedSubtype == "main" -> R.string.valetudo_consumable_mainBrush_description
+            normalizedType == "brush" -> R.string.valetudo_consumable_sideBrush_description
+            normalizedType == "filter" -> R.string.valetudo_consumable_filter_description
+            normalizedType == "mop" -> R.string.valetudo_consumable_mop_description
+            normalizedType == "cleaning" && normalizedSubtype == "sensor" -> R.string.valetudo_consumable_sensorCleaning_description
+            normalizedType == "cleaning" && normalizedSubtype == "wheel" -> R.string.valetudo_consumable_wheelCleaning_description
+            normalizedType == "detergent" -> R.string.valetudo_consumable_detergent_description
+            else -> return null
+        }
+        return resources.getString(id)
+    }
+
     private fun robotStatus(value: String) = when (value) {
         "error" -> R.string.valetudo_robotStatus_error
         "docked" -> R.string.valetudo_robotStatus_docked

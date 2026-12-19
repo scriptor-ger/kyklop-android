@@ -45,6 +45,7 @@ import de.moritzclauss.kyklop.karte.MapSelectionMode
 import de.moritzclauss.kyklop.karte.ValetudoMap
 import de.moritzclauss.kyklop.karte.ValetudoMapStore
 import de.moritzclauss.kyklop.main.MapCoordinate
+import de.moritzclauss.kyklop.reinigung.ConsumableDetailView
 import de.moritzclauss.kyklop.reinigung.ManualControlArea
 import de.moritzclauss.kyklop.reinigung.ManualControlJoystick
 import de.moritzclauss.kyklop.reinigung.ManualControlPad
@@ -153,6 +154,14 @@ fun HomePreview() = PreviewEnvironment { connection ->
 @Preview(name = "Overview", device = "spec:width=411dp,height=891dp")
 @Composable
 fun OverviewPreview() = PreviewEnvironment { RobotOverviewView(it, {}, {}) }
+
+@PreviewTest
+@Preview(name = "ConsumableDetail", device = "spec:width=411dp,height=891dp")
+@Preview(name = "ConsumableDetail_dark_largeFont", device = "spec:width=411dp,height=891dp", uiMode = Configuration.UI_MODE_NIGHT_YES, fontScale = 2f)
+@Composable
+fun ConsumableDetailPreview() = PreviewEnvironment { connection ->
+    ConsumableDetailView(connection, connection.consumables.first().id, {})
+}
 
 @PreviewTest
 @Preview(name = "Notifications_dark", device = "spec:width=411dp,height=891dp", uiMode = Configuration.UI_MODE_NIGHT_YES)
