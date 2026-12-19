@@ -415,6 +415,10 @@ val RobotConsumable.percentage: Double?
 fun consumableTitle(resources: Resources, item: RobotConsumable): String =
     ValetudoDisplayText.consumableTitle(resources, item.type, item.subType)
 
+/** What a consumable is and where it is typically located; `null` if no description exists. */
+fun consumableDescription(resources: Resources, item: RobotConsumable): String? =
+    ValetudoDisplayText.consumableDescription(resources, item.type, item.subType)
+
 /** Symbol for a consumable, guessed from its type and subtype. */
 @DrawableRes
 fun consumableImage(consumable: RobotConsumable): Int {

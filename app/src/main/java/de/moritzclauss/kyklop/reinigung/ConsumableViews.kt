@@ -66,6 +66,7 @@ import de.moritzclauss.kyklop.main.ValetudoDisplayText
 import de.moritzclauss.kyklop.main.ValetudoValueCategory
 import de.moritzclauss.kyklop.main.andList
 import de.moritzclauss.kyklop.main.asString
+import de.moritzclauss.kyklop.main.consumableDescription
 import de.moritzclauss.kyklop.main.consumableDurationText
 import de.moritzclauss.kyklop.main.consumableImage
 import de.moritzclauss.kyklop.main.consumableTitle
@@ -202,6 +203,16 @@ fun ConsumableDetailView(connection: RobotConnection, consumableID: String, onBa
                         )
                         Text(consumableTitle(resources, consumable), style = MaterialTheme.typography.headlineSmall)
                         ConsumableProgressView(consumable.percentage, Modifier.fillMaxWidth())
+                    }
+                }
+                consumableDescription(resources, consumable)?.let { description ->
+                    item { SectionHeader(stringResource(R.string.consumables_description_section)) }
+                    item {
+                        Text(
+                            description,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        )
                     }
                 }
                 item { SectionHeader(stringResource(R.string.consumables_details_section)) }
