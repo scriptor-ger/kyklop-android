@@ -229,6 +229,8 @@
     <string name="quirk_2d4ce805_ebf7_4dcf_b919_c5fe4d4f2de3_title">Intensität der Moppwäsche</string>
     <string name="quirk_2fa33876_f5ad_444d_9084_d51eb7be4670_description">Erkennt Schwellen mithilfe der KI-Kamera und reagiert entsprechend.</string>
     <string name="quirk_2fa33876_f5ad_444d_9084_d51eb7be4670_title">Schwellenerkennung</string>
+    <string name="quirk_3cdbd667_0729_4b18_8aa0_74dfc613e1c3_description">Legt fest, ob und wie der Roboter seinen Lidar-Turm einfährt, um unter niedrige Möbel zu passen. „aggressiv“ lässt wenig Sicherheitsabstand: Das verbessert die Abdeckung, kann aber gelegentlich zu Kratzern oben am Roboter führen.</string>
+    <string name="quirk_3cdbd667_0729_4b18_8aa0_74dfc613e1c3_title">Automatisches Einfahren des Lidar-Turms</string>
     <string name="quirk_3d6cd658_c72a_48d9_ba54_38cf2d26e2f6_description">Ist diese Funktion aktiviert, reinigt der Roboter zunächst alle Teppichbereiche und setzt anschließend die restliche Reinigung fort.</string>
     <string name="quirk_3d6cd658_c72a_48d9_ba54_38cf2d26e2f6_title">Teppich zuerst</string>
     <string name="quirk_3e1b0851_3a5a_4943_bea6_dea3d7284bff_description">Der interne Wassertank des Roboters wird in die Station entleert. Dies kann nützlich sein, wenn der Roboter transportiert oder eine Weile gelagert werden soll. Der Vorgang kann bis zu 3 Minuten dauern.</string>
@@ -283,6 +285,8 @@
     <string name="quirk_afa83002_87db_43bb_b8ff_e4b38863a5d3_title">Haarschneidezyklus</string>
     <string name="quirk_b4ca6500_a461_49cb_966a_4726a33ad3df_description">Legt fest, wie lange der Mopp bei jedem Reinigungszyklus von der Station gereinigt werden soll.</string>
     <string name="quirk_b4ca6500_a461_49cb_966a_4726a33ad3df_title">Dauer der Moppwäsche</string>
+    <string name="quirk_be8d6b24_65e0_42ce_8ee4_3739c407c988_description">Bei der Einstellung „aus“ wird die Statusanzeige-LED ausgeschaltet. Das gilt aus unbekannten Gründen nur während einer Reinigung.</string>
+    <string name="quirk_be8d6b24_65e0_42ce_8ee4_3739c407c988_title">Status-LED</string>
     <string name="quirk_c0ccbdfe_c942_41ac_a770_ad1efdc98f8b_description">Höhere Werte bedeuten mehr Wasser und längere Waschdauer.</string>
     <string name="quirk_c0ccbdfe_c942_41ac_a770_ad1efdc98f8b_title">Intensität der Moppwäsche</string>
     <string name="quirk_c50d98fb_7e29_4d09_a577_70c95ac33239_description">Legt fest, wie oft der Roboter seinen Mopp während einer Reinigung waschen und erneut befeuchten soll.</string>
@@ -301,9 +305,11 @@
     <string name="quirk_f3ff1c65_9fe7_4312_b196_83ce91107fe8_title">Erhöhte Teppich-Vermeidung</string>
     <string name="quirk_f8cb91ab_a47a_445f_b300_0aac0d4937c0_description">Je nach Art der Teppiche kann es vorkommen, dass der Teppichmodus nicht wie erwartet aktiviert wird. Diese Einstellung kann in solchen Fällen helfen.</string>
     <string name="quirk_f8cb91ab_a47a_445f_b300_0aac0d4937c0_title">Teppich-Modus-Intensität</string>
+    <string name="quirk_option_aggressive">Aggressiv</string>
     <string name="quirk_option_automatic">automatisch</string>
     <string name="quirk_option_boiling">Kochend</string>
     <string name="quirk_option_cold">Kalt</string>
+    <string name="quirk_option_conservative">Vorsichtig</string>
     <string name="quirk_option_deep">Gründlich</string>
     <string name="quirk_option_dry">nein</string>
     <string name="quirk_option_drying">Trocknen</string>
@@ -559,6 +565,7 @@
     <string name="valetudo_consumableSubtype_left">links</string>
     <string name="valetudo_consumableSubtype_main">primär</string>
     <string name="valetudo_consumableSubtype_right">rechts</string>
+    <string name="valetudo_consumableSubtype_secondary">sekundär</string>
     <string name="valetudo_consumableSubtype_side">seitig</string>
     <string name="valetudo_consumable_brush">Bürste</string>
     <string name="valetudo_consumable_cleaning">Reinigung</string>
@@ -573,6 +580,7 @@
     <string name="valetudo_consumable_mop">Mopp</string>
     <string name="valetudo_consumable_mop_description">Je nach Modell Wischpads oder rotierende Wischmopps, typischerweise hinten auf der Unterseite des Roboters. Sie wischen den Boden und nutzen sich mit der Zeit ab.</string>
     <string name="valetudo_consumable_rightBrush">Rechte Bürste</string>
+    <string name="valetudo_consumable_secondaryBrush">Zweitbürste</string>
     <string name="valetudo_consumable_sensor">Sensor</string>
     <string name="valetudo_consumable_sensorCleaning">Sensorreinigung</string>
     <string name="valetudo_consumable_sensorCleaning_description">In der Regel kein Teil zum Austauschen, sondern eine Erinnerung, die Sensoren des Roboters mit einem weichen, trockenen Tuch abzuwischen. Dazu gehören typischerweise die Absturzsensoren auf der Unterseite, die Hindernissensoren vorne und die Ladekontakte.</string>
