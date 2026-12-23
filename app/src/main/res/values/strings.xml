@@ -229,6 +229,8 @@
     <string name="quirk_2d4ce805_ebf7_4dcf_b919_c5fe4d4f2de3_title">Mop Dock Mop Wash Intensity</string>
     <string name="quirk_2fa33876_f5ad_444d_9084_d51eb7be4670_description">Detect thresholds using the AI camera and act accordingly.</string>
     <string name="quirk_2fa33876_f5ad_444d_9084_d51eb7be4670_title">Threshold Recognition</string>
+    <string name="quirk_3cdbd667_0729_4b18_8aa0_74dfc613e1c3_description">Decide if and how the robot should retract its Lidar tower to fit below low furniture. \"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot.</string>
+    <string name="quirk_3cdbd667_0729_4b18_8aa0_74dfc613e1c3_title">Automatic Lidar Tower Retraction</string>
     <string name="quirk_3d6cd658_c72a_48d9_ba54_38cf2d26e2f6_description">When enabled, the robot will first clean all carpet areas before then continuing with the rest of the cleanup.</string>
     <string name="quirk_3d6cd658_c72a_48d9_ba54_38cf2d26e2f6_title">Carpet First</string>
     <string name="quirk_3e1b0851_3a5a_4943_bea6_dea3d7284bff_description">Drain the internal water tank of the robot into the dock. This can be useful if the robot is to be transported or stored for a while. May take up to 3 minutes.</string>
@@ -283,6 +285,8 @@
     <string name="quirk_afa83002_87db_43bb_b8ff_e4b38863a5d3_title">Hair Cutting</string>
     <string name="quirk_b4ca6500_a461_49cb_966a_4726a33ad3df_description">Select how long the mop should be cleaned by the dock on each mop cleaning cycle.</string>
     <string name="quirk_b4ca6500_a461_49cb_966a_4726a33ad3df_title">Mop Dock Mop Cleaning Mode</string>
+    <string name="quirk_be8d6b24_65e0_42ce_8ee4_3739c407c988_description">Setting this to \"off\" will turn off the status indicator LED. Only applies during cleanups for some reason.</string>
+    <string name="quirk_be8d6b24_65e0_42ce_8ee4_3739c407c988_title">Status LED</string>
     <string name="quirk_c0ccbdfe_c942_41ac_a770_ad1efdc98f8b_description">Higher settings mean more water and longer wash cycles.</string>
     <string name="quirk_c0ccbdfe_c942_41ac_a770_ad1efdc98f8b_title">Mop Dock Mop Wash Intensity</string>
     <string name="quirk_c50d98fb_7e29_4d09_a577_70c95ac33239_description">Determine how often the robot should clean and re-wet its mop during a cleanup.</string>
@@ -301,9 +305,11 @@
     <string name="quirk_f3ff1c65_9fe7_4312_b196_83ce91107fe8_title">Increased Carpet Avoidance</string>
     <string name="quirk_f8cb91ab_a47a_445f_b300_0aac0d4937c0_description">Depending on the type of carpet in your home, the carpet mode might not trigger as expected. This tunable can help in these situations.</string>
     <string name="quirk_f8cb91ab_a47a_445f_b300_0aac0d4937c0_title">Carpet Mode Sensitivity</string>
+    <string name="quirk_option_aggressive">Aggressive</string>
     <string name="quirk_option_automatic">Automatic</string>
     <string name="quirk_option_boiling">Boiling</string>
     <string name="quirk_option_cold">Cold</string>
+    <string name="quirk_option_conservative">Conservative</string>
     <string name="quirk_option_deep">Deep</string>
     <string name="quirk_option_dry">no</string>
     <string name="quirk_option_drying">Drying</string>
@@ -559,6 +565,7 @@
     <string name="valetudo_consumableSubtype_left">left</string>
     <string name="valetudo_consumableSubtype_main">main</string>
     <string name="valetudo_consumableSubtype_right">right</string>
+    <string name="valetudo_consumableSubtype_secondary">secondary</string>
     <string name="valetudo_consumableSubtype_side">side</string>
     <string name="valetudo_consumable_brush">Brush</string>
     <string name="valetudo_consumable_cleaning">Cleaning</string>
@@ -573,6 +580,7 @@
     <string name="valetudo_consumable_mop">Mop</string>
     <string name="valetudo_consumable_mop_description">Depending on the model, mop pads or rotating mop discs, typically at the rear of the robot\'s underside. They wipe the floor while mopping and wear out over time.</string>
     <string name="valetudo_consumable_rightBrush">Right Brush</string>
+    <string name="valetudo_consumable_secondaryBrush">Secondary Brush</string>
     <string name="valetudo_consumable_sensor">Sensor</string>
     <string name="valetudo_consumable_sensorCleaning">Sensor Cleaning</string>
     <string name="valetudo_consumable_sensorCleaning_description">Usually not a part to replace, but a reminder to wipe the robot\'s sensors with a soft, dry cloth. These typically include the cliff sensors on the underside, the obstacle sensors at the front and the charging contacts.</string>

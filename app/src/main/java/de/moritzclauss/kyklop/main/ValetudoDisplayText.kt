@@ -104,6 +104,7 @@ object ValetudoDisplayText {
         val known = when (normalizedType to normalizedSubtype) {
             "brush" to "main" -> R.string.valetudo_consumable_mainBrush
             "brush" to "side" -> R.string.valetudo_consumable_sideBrush
+            "brush" to "secondary" -> R.string.valetudo_consumable_secondaryBrush
             "brush" to "side_left", "brush" to "left" -> R.string.valetudo_consumable_leftBrush
             "brush" to "side_right", "brush" to "right" -> R.string.valetudo_consumable_rightBrush
             "filter" to "main" -> R.string.valetudo_consumable_mainFilter
@@ -128,6 +129,8 @@ object ValetudoDisplayText {
         val normalizedSubtype = subtype?.let(::normalized)
         val id = when {
             normalizedType == "brush" && normalizedSubtype == "main" -> R.string.valetudo_consumable_mainBrush_description
+            // Model-specific part (e.g. the roller mop fluffer of MOVA robots); no generic description fits.
+            normalizedType == "brush" && normalizedSubtype == "secondary" -> return null
             normalizedType == "brush" -> R.string.valetudo_consumable_sideBrush_description
             normalizedType == "filter" -> R.string.valetudo_consumable_filter_description
             normalizedType == "mop" -> R.string.valetudo_consumable_mop_description
@@ -224,6 +227,7 @@ object ValetudoDisplayText {
     private fun consumableSubtype(value: String) = when (value) {
         "main" -> R.string.valetudo_consumableSubtype_main
         "side" -> R.string.valetudo_consumableSubtype_side
+        "secondary" -> R.string.valetudo_consumableSubtype_secondary
         "side_left" -> R.string.valetudo_consumableSubtype_left
         "side_right" -> R.string.valetudo_consumableSubtype_right
         else -> null
