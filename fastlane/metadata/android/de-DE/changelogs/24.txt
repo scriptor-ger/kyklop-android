@@ -1,0 +1,2 @@
+- Übersetzungen für die neuen Valetudo-2026.12-Einstellungen der MOVA-Roboter V50/Z60 (Einfahren des Lidar-Turms, Status-LED).
+- Die Zweitbürste wird richtig benannt und zeigt nicht mehr die Beschreibung der Seitenbürste.

@@ -1,0 +1,2 @@
+- Translations for the new Valetudo 2026.12 settings of MOVA V50/Z60 robots (Lidar tower retraction, status LED).
+- The secondary brush is named correctly and no longer shows the side brush description.
