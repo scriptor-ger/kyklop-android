@@ -94,6 +94,10 @@ Please do not report security vulnerabilities in public issues. Use GitHub's
 [private vulnerability reporting](https://github.com/scriptor-ger/kyklop-android/security/advisories/new)
 instead; details are in [`SECURITY.md`](SECURITY.md).
 
+## AI Disclosure
+
+This app was developed with the AI [Claude](https://claude.ai/) (Anthropic), which wrote almost all of the code.
+
 ## License
 
 Copyright 2026 Moritz Clauß
