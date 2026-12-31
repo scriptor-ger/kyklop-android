@@ -601,7 +601,7 @@ class ValetudoClient {
     }
 
     suspend fun cleanZone(zone: CleaningZone, iterations: Int, configuration: RobotConfiguration) {
-        val body = ZoneCleaningCommand(action = "start_zones_action", zones = listOf(zone), iterations = iterations)
+        val body = ZoneCleaningCommand(action = "clean", zones = listOf(zone), iterations = iterations)
         sendJSON("api/v2/robot/capabilities/ZoneCleaningCapability", "PUT", body, configuration)
     }
 
