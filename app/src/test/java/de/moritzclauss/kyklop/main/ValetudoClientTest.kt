@@ -6,6 +6,7 @@ package de.moritzclauss.kyklop.main
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -138,6 +139,27 @@ class ValetudoClientTest {
         client.cleanSegments(listOf("3", "5"), iterations = 2, configuration)
         val body = server.takeRequest().body!!.utf8()
         assertEquals("""{"action":"start_segment_action","segment_ids":["3","5"],"iterations":2}""", body)
+    }
+
+    @Test
+    fun startsZoneCleaningWithTheCleanAction() = runTest {
+        respond("")
+        val zone = CleaningZone(
+            CleaningZonePoints(
+                pA = MapCoordinate(100.0, 200.0),
+                pB = MapCoordinate(300.0, 200.0),
+                pC = MapCoordinate(300.0, 400.0),
+                pD = MapCoordinate(100.0, 400.0),
+            ),
+        )
+        client.cleanZone(zone, iterations = 1, configuration)
+        val request = server.takeRequest()
+        assertEquals("/api/v2/robot/capabilities/ZoneCleaningCapability", request.url.encodedPath)
+        val body = Json.parseToJsonElement(request.body!!.utf8()).jsonObject
+        // Valetudo answers any other action with HTTP 400.
+        assertEquals("\"clean\"", body["action"].toString())
+        assertEquals(1, body["zones"]!!.jsonArray.size)
+        assertEquals("1", body["iterations"].toString())
     }
 
     @Test
