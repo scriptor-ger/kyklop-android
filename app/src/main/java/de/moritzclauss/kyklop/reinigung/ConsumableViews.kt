@@ -225,7 +225,6 @@ fun ConsumableDetailView(connection: RobotConnection, consumableID: String, onBa
                         Text(
                             it,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }
