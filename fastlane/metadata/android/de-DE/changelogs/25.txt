@@ -1,0 +1,3 @@
+- Die Zonenreinigung funktioniert wieder.
+- Mitteilungen zu fälliger Wartung sind klarer formuliert.
+- Bei Bürsten, Filtern und Mopps steht ein Hinweis, dass statt eines Austauschs womöglich eine gründliche Reinigung reicht.
