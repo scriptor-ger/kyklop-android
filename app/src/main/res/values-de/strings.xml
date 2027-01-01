@@ -579,7 +579,7 @@
     <string name="valetudo_consumable_mainFilter">Hauptfilter</string>
     <string name="valetudo_consumable_mop">Mopp</string>
     <string name="valetudo_consumable_mop_description">Je nach Modell Wischpads oder rotierende Wischmopps, typischerweise hinten auf der Unterseite des Roboters. Sie wischen den Boden und nutzen sich mit der Zeit ab.</string>
-    <string name="valetudo_consumable_replacementNote">Hersteller empfehlen, viele Teile in festen Abständen zu ersetzen. Je nach Zustand reicht es womöglich, das Teil gründlich zu reinigen.</string>
+    <string name="valetudo_consumable_replacementNote">Hersteller empfehlen, viele Teile in festen Abständen zu ersetzen. Je nach Zustand reicht womöglich eine gründliche Reinigung.</string>
     <string name="valetudo_consumable_rightBrush">Rechte Bürste</string>
     <string name="valetudo_consumable_secondaryBrush">Zweitbürste</string>
     <string name="valetudo_consumable_sensor">Sensor</string>

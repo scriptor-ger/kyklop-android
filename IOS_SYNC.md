@@ -2,7 +2,7 @@
 
 ## Status
 
-Synced up to iOS commit: `89627e2` (version 0.96, build 98) – applies to all rows with status "done" below.
+Synced up to iOS commit: `563378a` (version 0.96, build 98) – applies to all rows with status "done" below.
 All iOS files are ported.
 
 ## Progress of the Initial Port

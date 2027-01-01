@@ -579,7 +579,7 @@
     <string name="valetudo_consumable_mainFilter">Main Filter</string>
     <string name="valetudo_consumable_mop">Mop</string>
     <string name="valetudo_consumable_mop_description">Depending on the model, mop pads or rotating mop discs, typically at the rear of the robot\'s underside. They wipe the floor while mopping and wear out over time.</string>
-    <string name="valetudo_consumable_replacementNote">Manufacturers recommend replacing many parts at fixed intervals. Depending on its condition, cleaning the part thoroughly may be enough.</string>
+    <string name="valetudo_consumable_replacementNote">Manufacturers recommend replacing many parts at fixed intervals. Depending on their condition, a thorough cleaning may be enough.</string>
     <string name="valetudo_consumable_rightBrush">Right Brush</string>
     <string name="valetudo_consumable_secondaryBrush">Secondary Brush</string>
     <string name="valetudo_consumable_sensor">Sensor</string>
