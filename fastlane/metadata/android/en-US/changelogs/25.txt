@@ -1,0 +1,3 @@
+- Zone cleaning works again.
+- Notifications for due maintenance are clearer.
+- Brushes, filters and mops mention that a thorough cleaning may be enough instead of replacing them.
