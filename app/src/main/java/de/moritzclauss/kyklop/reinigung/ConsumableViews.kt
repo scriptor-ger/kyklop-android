@@ -69,6 +69,7 @@ import de.moritzclauss.kyklop.main.asString
 import de.moritzclauss.kyklop.main.consumableDescription
 import de.moritzclauss.kyklop.main.consumableDurationText
 import de.moritzclauss.kyklop.main.consumableImage
+import de.moritzclauss.kyklop.main.consumableReplacementNote
 import de.moritzclauss.kyklop.main.consumableTitle
 import de.moritzclauss.kyklop.main.isAccessibilityFontScale
 import de.moritzclauss.kyklop.main.percentage
@@ -205,12 +206,26 @@ fun ConsumableDetailView(connection: RobotConnection, consumableID: String, onBa
                         ConsumableProgressView(consumable.percentage, Modifier.fillMaxWidth())
                     }
                 }
-                consumableDescription(resources, consumable)?.let { description ->
+                val description = consumableDescription(resources, consumable)
+                val replacementNote = consumableReplacementNote(resources, consumable)
+                if (description != null || replacementNote != null) {
                     item { SectionHeader(stringResource(R.string.consumables_description_section)) }
+                }
+                description?.let {
                     item {
                         Text(
-                            description,
+                            it,
                             style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        )
+                    }
+                }
+                replacementNote?.let {
+                    item {
+                        Text(
+                            it,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }

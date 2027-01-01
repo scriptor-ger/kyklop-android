@@ -180,7 +180,7 @@
     <string name="notifications_delete_confirmation_message">The notification will be removed from this app.</string>
     <string name="notifications_delete_confirmation_title">Delete Notification?</string>
     <string name="notifications_empty_title">No Notifications</string>
-    <string name="notifications_event_consumableDepleted">The consumable %1$s is depleted.</string>
+    <string name="notifications_event_consumableDepleted">Maintenance due: %1$s. Reset the counter afterwards.</string>
     <string name="notifications_event_dustBinFull">The dust bin is full. Please empty it.</string>
     <string name="notifications_event_error">An error occurred: %1$s</string>
     <string name="notifications_event_mopAttached">The mop is still attached to the robot.</string>
@@ -579,6 +579,7 @@
     <string name="valetudo_consumable_mainFilter">Main Filter</string>
     <string name="valetudo_consumable_mop">Mop</string>
     <string name="valetudo_consumable_mop_description">Depending on the model, mop pads or rotating mop discs, typically at the rear of the robot\'s underside. They wipe the floor while mopping and wear out over time.</string>
+    <string name="valetudo_consumable_replacementNote">Manufacturers recommend replacing many parts at fixed intervals. Depending on its condition, cleaning the part thoroughly may be enough.</string>
     <string name="valetudo_consumable_rightBrush">Right Brush</string>
     <string name="valetudo_consumable_secondaryBrush">Secondary Brush</string>
     <string name="valetudo_consumable_sensor">Sensor</string>

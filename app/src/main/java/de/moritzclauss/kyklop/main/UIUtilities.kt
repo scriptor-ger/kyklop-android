@@ -419,6 +419,10 @@ fun consumableTitle(resources: Resources, item: RobotConsumable): String =
 fun consumableDescription(resources: Resources, item: RobotConsumable): String? =
     ValetudoDisplayText.consumableDescription(resources, item.type, item.subType)
 
+/** Hint that cleaning may be enough instead of replacing; `null` for cleaning reminders and refills. */
+fun consumableReplacementNote(resources: Resources, item: RobotConsumable): String? =
+    ValetudoDisplayText.consumableReplacementNote(resources, item.type)
+
 /** Symbol for a consumable, guessed from its type and subtype. */
 @DrawableRes
 fun consumableImage(consumable: RobotConsumable): Int {

@@ -120,6 +120,12 @@ object ValetudoDisplayText {
         return resources.getString(R.string.valetudo_consumable_typeAndSubtype, typeText, subtypeText)
     }
 
+    /** Note for parts that manufacturers schedule for replacement; `null` for cleaning reminders and refills. */
+    fun consumableReplacementNote(resources: Resources, type: String): String? = when (normalized(type)) {
+        "brush", "filter", "mop" -> resources.getString(R.string.valetudo_consumable_replacementNote)
+        else -> null
+    }
+
     /**
      * General explanation of a consumable and where it is typically found on the robot or dock; `null` for
      * types without a description.
