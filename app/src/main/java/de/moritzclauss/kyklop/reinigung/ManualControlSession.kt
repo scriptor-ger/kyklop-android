@@ -17,6 +17,7 @@ import de.moritzclauss.kyklop.main.ValetudoHTTP
 import de.moritzclauss.kyklop.main.valetudoDisplayDescription
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -172,6 +173,12 @@ class ManualControlSession(val kind: Kind, private val configuration: RobotConfi
     private var vector = ManualMovementVector.Zero
     /** Whether the screen wants manual control; leaving during [start] disables it again. */
     private var wantsActive = false
+    /**
+     * Whether the robot may have manual control enabled. Also true after a failed enable request, as the robot
+     * can have received it without the answer arriving.
+     */
+    private var mayBeEnabled = false
+    private var startup: Job? = null
     private var repeater: Job? = null
 
     init {
@@ -185,21 +192,27 @@ class ManualControlSession(val kind: Kind, private val configuration: RobotConfi
         if (isActive || isStarting) return
         isStarting = true
         errorMessage = null
-        scope.launch {
+        startup = scope.launch {
+            // A disable request from leaving the screen before must not overtake the enable request.
+            awaitQueued()
+            errorMessage = null
             try {
                 if (kind == Kind.Steps) {
                     supportedCommands = ManualControlAPI.properties(configuration).supportedMovementCommands
                         .mapNotNull(ManualMovementCommand::fromValue).toSet()
                 }
-                ManualControlAPI.setEnabled(true, kind.capability, configuration)
-                if (wantsActive) this@ManualControlSession.isActive = true else disable()
+                if (wantsActive) {
+                    mayBeEnabled = true
+                    ManualControlAPI.setEnabled(true, kind.capability, configuration)
+                    this@ManualControlSession.isActive = wantsActive
+                }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 errorMessage = error.valetudoDisplayDescription
-            } finally {
-                isStarting = false
             }
+            isStarting = false
+            if (!wantsActive) disable()
         }
     }
 
@@ -224,14 +237,16 @@ class ManualControlSession(val kind: Kind, private val configuration: RobotConfi
     fun end(onEnded: suspend () -> Unit = {}) {
         wantsActive = false
         vector = ManualMovementVector.Zero
-        if (!isActive) {
-            scope.launch { onEnded() }
-            return
-        }
-        isActive = false
-        stopRepeating()
-        scope.launch {
+        // While starting, [start] disables manual control again once its request has finished.
+        if (!isStarting && mayBeEnabled) {
+            isActive = false
+            stopRepeating()
             disable()
+        }
+        val startup = startup
+        scope.launch {
+            startup?.join()
+            awaitQueued()
             onEnded()
         }
     }
@@ -252,8 +267,29 @@ class ManualControlSession(val kind: Kind, private val configuration: RobotConfi
         if (kind == Kind.HighResolution) enqueue { ManualControlAPI.move(ManualMovementVector.Zero, configuration) }
     }
 
-    private suspend fun disable() {
-        enqueue { ManualControlAPI.setEnabled(false, kind.capability, configuration) }.await()
+    /** Queues disabling. Retries on failure, as the robot would otherwise stay in manual control. */
+    private fun disable() {
+        if (!mayBeEnabled) return
+        mayBeEnabled = false
+        enqueue {
+            repeat(DISABLE_ATTEMPTS - 1) {
+                try {
+                    ManualControlAPI.setEnabled(false, kind.capability, configuration)
+                    return@enqueue
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    delay(DISABLE_RETRY_DELAY)
+                }
+            }
+            ManualControlAPI.setEnabled(false, kind.capability, configuration)
+        }
+    }
+
+    /** Waits until all requests queued so far have finished. */
+    private suspend fun awaitQueued() {
+        val done = CompletableDeferred<Unit>()
+        if (requests.trySend { done.complete(Unit) }.isSuccess) done.await()
     }
 
     private fun enqueueMove(vector: ManualMovementVector): CompletableDeferred<Unit> = when (kind) {
@@ -284,5 +320,7 @@ class ManualControlSession(val kind: Kind, private val configuration: RobotConfi
 
     private companion object {
         val REPEAT_INTERVAL = 250.milliseconds
+        const val DISABLE_ATTEMPTS = 3
+        val DISABLE_RETRY_DELAY = 1.seconds
     }
 }
